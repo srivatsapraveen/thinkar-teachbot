@@ -1,0 +1,48 @@
+{% block topheader %}
+<div id='x-header'>
+	<nav class="navbar navbar-expand navbar-dark fixed-top bg-dark bg-gradient p-1" style="height:40px">
+	  <div class="container-fluid">
+		<p class="navbar-brand my-0 ms-">Speech & Math BOT</p>
+		
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+		  <span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarCollapse">
+		  <ul class="navbar-nav ms-auto">
+		   <li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" id="dropdownmenu" href="#navbar-help" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+					Menu
+				</a>
+				<div class="dropdown-menu dropdown-menu-end">
+					<a class="dropdown-item" href="#" data-nav="store.eng_course_lst">English</a>
+					<a class="dropdown-item" href="#" data-nav="store.math_course_lst">Math</a>
+				</div>
+			</li>
+
+			<li class="nav-item">
+				<a class="nav-link" href="/neev/web">
+					<span class="nav-link-title">
+					  <i class="ti ti-24-hours"></i> Logout
+					</span>
+				</a>
+			</li>
+		  </ul>
+		</div>
+	  </div>
+	</nav>
+	{% block subheader %}
+	{% endblock %}
+</div>	
+{% endblock %}
+
+{% block body %}
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-secondary p-1" style="height:50px">
+  <div class="container-fluid d-flex justify-content-between align-items-center px-3">
+    <p class="text-light my-0">&copy; Powered by Thinkar Labs</p>
+    <p class="text-light my-0">{{ ses.user.name }} | {{ ses.user.role_name }}</p>
+  </div>
+</footer>
+{% endblock %}

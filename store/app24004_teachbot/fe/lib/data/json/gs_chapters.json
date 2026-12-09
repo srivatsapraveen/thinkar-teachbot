@@ -1,0 +1,37 @@
+{
+  "chapters": [
+    {
+      "_id": "01",
+      "title": "Introduction to Hygiene",
+      "subject_id": "gs",
+      "subject_name": "Personal & Environment Hygiene",
+      "grade_id": "gs",
+      "grade_name": "General Studies",
+      "board_id": "ncert",
+      "board_name": "NCERT",
+      "status_id": "Approved",
+      "status_name": "Approved",
+      "desc": "An introduction to the importance of hygiene and cleanliness in daily life.",
+      "docurl": "https://www.orimi.com/pdf-test.pdf",
+      "vidurl": "https://www.youtube.com/embed/VndaHWVXxYo",
+      "prompt": "Why Is Hygiene Important, Types of Hygiene, Role of Community Health Workers (CHWs) in Hygiene Promotion, Hygiene as a Human Right and Public Responsibility, "
+    },
+    {
+      "_id": "02",
+      "title": "Personal Hygiene",
+      "subject_id": "gs",
+      "subject_name": "Personal & Environment Hygiene",
+      "grade_id": "gs",
+      "grade_name": "General Studies",
+      "board_id": "ncert",
+      "board_name": "NCERT",
+      "status_id": "Approved",
+      "status_name": "Approved",
+      "desc": "This chapter discusses daily habits for maintaining personal cleanliness and health.",
+      "docurl": "https://ncert.nic.in/textbook/pdf/cesa2cc.pdf",
+      "vidurl": "https://www.youtube.com/embed/jQ2e0KH5WrI",
+      "prompt": "Importance of Personal Hygiene, Components of Personal Hygiene, Hygiene in Special Groups, Common Illnesses Due to Poor Personal Hygiene"
+    }
+  ]
+}
+

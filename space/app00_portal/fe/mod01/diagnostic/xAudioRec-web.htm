@@ -1,0 +1,147 @@
+{% extends "fe/app/00/main/base/base_web.htm" %}
+
+{% block main %}
+<div class="container-full m-0 p-0">
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6">
+
+      <div class="card shadow-sm">
+        <div class="card-header d-flex align-items-center gap-2">
+          <i class="bi bi-mic-fill text-primary"></i>
+          <strong>Speech Recognition</strong>
+          <span id="badge-mode" class="ms-auto d-inline-block rounded" style="width:14px;height:14px;background:#6c757d;cursor:default;" title="Detecting…"></span>
+        </div>
+
+        <div class="card-body">
+
+          <!-- Settings (collapsed by default) -->
+          <div class="mb-3">
+            <a class="text-decoration-none small text-muted" data-bs-toggle="collapse" href="#settings-panel" role="button">
+              <i class="bi bi-gear"></i> Settings
+            </a>
+            <div class="collapse mt-2" id="settings-panel">
+              <div class="card card-body bg-light border py-2 px-3">
+                <div class="row g-2 align-items-center">
+                  <div class="col-4">
+                    <label class="form-label small mb-0" for="server-url">Server URL</label>
+                  </div>
+                  <div class="col-8">
+                    <input id="server-url" type="text" class="form-control form-control-sm" value="http://localhost:8000" />
+                  </div>
+                  <div class="col-4">
+                    <label class="form-label small mb-0" for="lang-select">Language</label>
+                  </div>
+                  <div class="col-8">
+                    <select id="lang-select" class="form-select form-select-sm">
+                      <option value="">Auto-detect</option>
+                      <option value="en-IN">English (India)</option>
+                      <option value="hi-IN">Hindi (India)</option>
+                      <option value="ta-IN">Tamil (India)</option>
+                      <option value="te-IN">Telugu (India)</option>
+                      <option value="kn-IN">Kannada (India)</option>
+                      <option value="ml-IN">Malayalam (India)</option>
+                      <option value="mr-IN">Marathi (India)</option>
+                      <option value="bn-IN">Bengali (India)</option>
+                      <option value="gu-IN">Gujarati (India)</option>
+                      <option value="pa-IN">Punjabi (India)</option>
+                      <option value="or-IN">Odia (India)</option>
+                      <option value="as-IN">Assamese (India)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PHASE 1: IDLE / RECORDING ── -->
+          <div id="phase-record">
+            <div class="text-center py-4">
+
+              <!-- Big mic button -->
+              <button id="btn-record" class="btn btn-primary btn-lg rounded-circle p-0 d-inline-flex align-items-center justify-content-center" style="width:80px;height:80px;" title="Start recording">
+                <i class="bi bi-mic-fill fs-2"></i>
+              </button>
+              <div class="mt-3 text-muted small" id="record-hint">Press to start recording</div>
+
+              <!-- Recording controls (hidden until recording starts) -->
+              <div id="recording-controls" class="d-none mt-3">
+                <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                  <span class="badge bg-danger">
+                    <i class="bi bi-circle-fill me-1" style="font-size:.5rem;vertical-align:middle;animation:blink 1s infinite;"></i>
+                    REC
+                  </span>
+                  <span id="rec-timer" class="font-monospace text-danger fw-bold">0:00</span>
+                </div>
+
+                <!-- Waveform canvas -->
+                <canvas id="waveform" height="48" class="w-100 rounded mb-3" style="background:#f8f9fa;display:block;"></canvas>
+
+                <button id="btn-stop-record" class="btn btn-outline-danger">
+                  <i class="bi bi-stop-fill me-1"></i>Stop Recording
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── PHASE 2: REVIEW (audio recorded, awaiting send) ── -->
+          <div id="phase-review" class="d-none">
+            <p class="text-muted small mb-2">
+              <i class="bi bi-check-circle-fill text-success me-1"></i>
+              Recording complete. Listen back, then send for transcription.
+            </p>
+
+            <!-- Native audio player -->
+            <audio id="audio-player" controls class="w-100 mb-3"></audio>
+
+            <div class="d-flex gap-2">
+              <button id="btn-send" class="btn btn-success flex-grow-1">
+                <i class="bi bi-send-fill me-1"></i>Send for Transcription
+              </button>
+              <button id="btn-discard" class="btn btn-outline-secondary" title="Discard and re-record">
+                <i class="bi bi-arrow-counterclockwise"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ── PHASE 3: RESULT ── -->
+          <div id="phase-result" class="d-none">
+            <div class="mb-2 d-flex align-items-center gap-2">
+              <span class="text-muted small">Transcript</span>
+              <span id="result-source-badge" class="badge bg-secondary ms-auto"></span>
+            </div>
+            <div id="transcript-box" class="border rounded p-3 bg-white mb-3 text-body" style="min-height:100px;white-space:pre-wrap;word-break:break-word;"></div>
+
+            <div class="d-flex gap-2">
+              <button id="btn-copy" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-clipboard me-1"></i>Copy
+              </button>
+              <button id="btn-new" class="btn btn-outline-secondary btn-sm ms-auto">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>New Recording
+              </button>
+            </div>
+          </div>
+
+          <!-- ── PHASE 4: LOADING (transcribing) ── -->
+          <div id="phase-loading" class="d-none text-center py-4">
+            <div class="spinner-border text-primary mb-2" role="status">
+              <span class="visually-hidden">Transcribing…</span>
+            </div>
+            <div class="text-muted small">Sending to Whisper server…</div>
+          </div>
+
+          <!-- Alert area -->
+          <div id="alert-area" class="mt-3"></div>
+
+        </div><!-- /card-body -->
+      </div><!-- /card -->
+
+    </div>
+  </div>
+</div>
+
+
+<div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  <div class="card-header" style="height:45px">
+	<h5 class="float-start">User Detail</h5>
+	
+	<button type="button" class="btn btn-primary btn-sm float-end ms-2" id='btnCancel'>Close</button>		
+	<button id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>		
+
+  </div>
+
+  <div class="card-body">
+	<form method="post" id="form_user">
+	
+	  <div class='row'>
+		
+		<div>
+			<input type="hidden" class="form-control shadow-sm rounded-2" id="partner_id" value="{{ses.user.org_partner_id}}" name="org_partner_id">
+            <input type="hidden" class="form-control" id="partner_name" value="{{ses.user.org_partner_name}}" name="org_partner_name">
+			<input type="hidden" class="form-control shadow-sm rounded-2" id="org_id" value="{{ses.user.org_id}}" name="org_id">
+            <input type="hidden" class="form-control" id="org_name" value="{{ses.user.org_name}}" name="org_name">
+            <input type="hidden" class="form-control" id="role_id" value="STAFF" name="role_id">
+            <input type="hidden" class="form-control" id="role_name" value="Staff" name="role_name">
+        </div>
+		
+		<div class="col-3">
+			<label class="form-label">App Role</label>
+			<x-select id='role' class="form-select" 
+				x-value-id="{{app_role_id}}" x-value-disp="{{app_role_name}}" 
+				x-name-id="app_role_id" x-name-disp="app_role_name" required>
+				<option value="">Select an App Role</option>
+					<option value="MGR">Manager</option>
+					<option value="PUB">Publisher</option>
+					<option value="EDU">Educator</option>
+			</x-select>
+        </div>
+		
+		<div class="col-3">
+			<label class="form-label">Circle</label>
+			<x-select id='user_circle' class="form-select" 
+				x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}" 
+				x-name-id="circle_id" x-name-disp="circle_name">
+			</x-select>
+		</div>		
+
+		<div class="col-3">
+			<label class="form-label">District</label>
+			<x-select id='user_district' class="form-select" 
+				x-value-id="{{district_id}}" x-value-disp="{{district_name}}" 
+				x-name-id="district_id" x-name-disp="district_name">
+			</x-select>
+		</div>		
+		
+		<div class="col-3">
+			<label class="form-label">Hub</label>
+			<x-select id='user_hub' class="form-select" 
+				x-value-id="{{hub_id}}" x-value-disp="{{hub_name}}" 
+				x-name-id="hub_id" x-name-disp="hub_name">
+			</x-select>
+		</div>
+		
+	    <hr style="margin-top: 30px; margin-bottom: 10px; border-top: 2px solid #28282B;">
+		
+		<input type="hidden" class="form-control shadow-sm rounded-2" id="txt_user_id" name="user_id" value="{{user_id}}">
+		
+		<div class="col-3 mt-2">
+		  <label for="email" class="form-label">E-mail</label>
+		  <input type="text" class="form-control" id="txt_email" value="{{email}}" placeholder="E-mail" name="email" autocomplete="off">
+		</div>
+		
+		<div class="col-3 mt-2">
+		  <label for="phnn" class="form-label">Phone Number</label>
+		  <input type="text" class="form-control" id="txt_phone" value="{{phone}}" placeholder="Phone Number" name="phone" autocomplete="off">
+		</div>
+		
+		<div class="col-3 mt-2">
+		  <label for="display_name" class="form-label">User Name</label>
+		  <input type="text" class="form-control" id="txt_display_name" value="{{display_name}}" placeholder="Name" name="display_name" required>
+		</div>
+		
+		<div class="col-3 mt-2">
+		  <label for="pwd" class="form-label">Password</label>
+		  <input type="password" class="form-control" id="txt_pwd" placeholder="Password" name="pwd" autocomplete="off">
+		</div>
+		
+	    <hr style="margin-top: 30px; margin-bottom: 10px; border-top: 2px solid #28282B;">
+
+		<div class="mb-5">
+		<h4>Notes :</h4>
+		<h6>User Staff Roles can be Manager or Publisher. Managers can manage users and content. Publishers can only manage content.</h6>
+
+		If a manager is mapped to a circle, a district and a hub - they can manage only the schools/users in the hub.
+		</br>
+		If a manager is mapped to a circle and a district and ALL hubs  - they can manage the schools/users in all hubs of the district.
+		</br>
+		If a manager is mapped to a circle and ALL districts and ALL Hubs)  - they can manage the schools/users in all district and hubs of the circle.
+		</br>
+		If a manager is mapped to a ALL circles and ALL District and ALL hubs)  - they can manage the schools/users in all district and hubs of the circle.
+		
+		</br></br>
+		<h6>Managers can include 'public' catalog from other organizations in their circles too. However, publishers can ONLY manage catalogs that belong to their organization.</h6>
+
+		If a publisher is mapped to a circle - they can manage the catalogs of that circle.
+		</br>
+		If a publisher is mapped to a ALL circles - they can manage the catalogs of the organization across all circles.
+
+
+		</div>
+	  </div>
+    </form>
+
+  </div>
+  
+</div>
+{% endblock %}
+

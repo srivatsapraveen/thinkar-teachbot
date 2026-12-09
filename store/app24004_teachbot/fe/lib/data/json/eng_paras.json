@@ -1,0 +1,36 @@
+{
+  "header": "para",
+  "sections": [
+      {
+		  "_id": "01",
+		  "section_title": "Paragraph 1",
+		  "section_desc": "We know enough about what sleep is, though we do not know what exactly causes sleep. Sleep is a state of rest an unconscious rest. When we sleep, our body recovers from fatigue caused by the days activities."
+		},
+      {
+		  "_id": "02",
+		  "section_title": "Paragraph 2",
+		  "section_desc": "After a good sleep and the rest that it gives, we become alert and active again, ready for the normal activities of the day. When we wake up in the morning, it is not always possible for us to remember what happened when we were asleep."
+		},
+      {
+		  "_id": "03",
+		  "section_title": "Paragraph 3",
+		  "section_desc": "We may remember a dream but the rest of our sleep was a kind of darkness in which nothing seems to have taken place. Several things happen to our body while we are sleeping. As we sink deeper into sleep, our muscles relax more and more."
+		},
+      {
+		  "_id": "04",
+		  "section_title": "Paragraph 4",
+		  "section_desc": "Our heart beat becomes slower. Our temperature and blood pressure go down. The ever-active brain also slows down so that we can not think or act consciously but we dream. When we wake up, our temperature and blood pressure rise to normal. Our heart beat and breathing also become normal and we are fully awake, and have forgotten most if not all the dreams that we had while sleeping."
+		},
+	  {
+		  "_id": "05",
+		  "section_title": "Paragraph 5",
+		  "section_desc": "What is a dream? It is an activity of the mind that takes place when we are asleep. Some dreams are probable while others are not. That only means that many of the things that happen in dreams could happen when we are awake. Others could not. "
+		},
+	  {
+		  "_id": "06",
+		  "section_title": "Paragraph 6",
+		  "section_desc": "Dreams seem to be important for several reasons. One is that a dream can help us to sleep through noise or other disturbances. For example,the alarm clock rings, but our mind causes us to dream that the telephone or door bell is ringing, and that we are awake and answering it."
+		}		
+  ],
+  "empty": false
+}

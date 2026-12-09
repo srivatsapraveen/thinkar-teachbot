@@ -1,0 +1,60 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+	<div class="card-header" style="height:45px">
+		<h5 class="float-start ps-2">Catalog Detail</h5>
+		<button type="button" class="btn btn-primary btn-sm float-end ms-2" id='btnCancel'>Close</button>		
+		<button id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>		
+	</div>
+
+	<div class="card-body">
+		<form method="post" id="library_form">
+			<div class="row g-3">
+				<!-- Title Field -->
+				<input type="hidden" class="form-control shadow-sm rounded-2" id="partner_id" name="partner_id">
+			  	<input type="hidden" class="form-control shadow-sm rounded-2" id="partner_name" name="partner_name">
+				
+				<div class="col-3">
+					<label class="form-label">Medium</label>
+					<x-select id='language' class="form-select" 
+						x-value-id="{{language_id}}" x-value-disp="{{language_name}}" 
+						x-name-id="language_id" x-name-disp="language_name" required>
+						<option value="">Select a Medium</option>
+						<option value="en">English</option>
+						<option value="kn">Kannada</option>
+						<option value="hi">Hindi</option>
+						<option value="ta">Tamil</option>
+						<option value="te">Telugu</option>
+						<option value="gu">Gujarati</option>
+						<option value="mr">Marathi</option>
+						<option value="bn">Bengali</option>
+						<option value="ml">Malyalam</option>
+					</x-select>
+				</div>
+				
+				<div class="col-md-6">
+					<label for="catalog_name" class="form-label">Catalog Name</label>
+					<input type="text" class="form-control" id="catalog_name" name="catalog_name" value="{{catalog_name}}" placeholder="Name" required>
+				</div>		
+			
+				<div class="col-3">
+					<label class="form-label">Access</label>
+					<x-select id='access' class="form-select" 
+						x-value-id="{{access_id}}" x-value-disp="{{access_name}}" 
+						x-name-id="access_id" x-name-disp="access_name" required>
+						<option value="">Select an Access</option>
+						<option value="public">Public</option>
+						<option value="private">Private</option>
+					</x-select>
+				</div>
+				
+				
+				
+			</div>	
+		</form>
+	</div>
+</div>
+{% endblock %}
+

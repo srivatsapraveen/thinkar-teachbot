@@ -1,0 +1,32 @@
+{
+	"NewVersion":"नवीन आवृत्ती",
+	"Catalog":"सूची",
+	"TeachBot":"शिक्षकबॉट",
+	"Reports":"अहवाल",
+	"Summary":"सारांश",
+	"Details":"सविस्तर",
+	"Logout" : "बाहेर पडा",
+	"BookCatalog":"पुस्तक सूची",
+	"BookChapters":"पुस्तक प्रकरणे",
+	"Open" : "उघडा",
+	"View" : "पहा",
+	"ChapterDetail" :"प्रकरण तपशील",
+	"Home" : "मुखपृष्ठ",
+	"Book" : "पुस्तक",
+	"Video" : "व्हिडिओ",
+	"Ask" : "विचारा",
+	"Quiz" :"प्रश्नोत्तरी",
+	"Close" :"बंद करा",
+	"Chaptersummary" :"प्रकरणाचा सारांश",
+	"Topicsinclude" :"विषयांचा समावेश",
+	"chapter_detail_w": "अध्याय तपशील (w)",
+	"chapter_detail_m": "अध्याय तपशील (m)",
+	"Detailed Report" : "सविस्तर अहवाल",
+	"Run" : "चालवा",
+	"SummaryReport" : "सारांश अहवाल",
+	"By" : "द्वारे",
+	"Count" : "संख्या"
+
+
+	
+}

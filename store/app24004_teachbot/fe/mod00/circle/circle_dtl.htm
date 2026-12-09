@@ -1,0 +1,163 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+  <!-- Header -->
+  <div class="card-header d-flex justify-content-between align-items-center" style="height: 45px;">
+    <h5 class="ps-2 mb-0">Circle Detail</h5>
+    <div>
+      <button type="submit" class="btn btn-success btn-sm ms-2" id="btnSave">Save</button>
+      <button type="button" class="btn btn-primary btn-sm ms-2" id="btnCancel">Close</button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <form method="post" id="circle_form">
+
+      <!-- Circle Name -->
+      <div class="mb-4 col-md-4 ms-2">
+        <input type="hidden" id="partner_id" name="partner_id">
+        <input type="hidden" id="partner_name" name="partner_name">
+
+		<label class="form-label">Add a Circle</label>
+		<x-select id="circle_select" class="form-select shadow-sm rounded-2"
+				  x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}"
+				  x-name-id="circle_id" x-name-disp="circle_name">						  
+		</x-select>
+	<!--
+        <label for="circle_name" class="form-label">Circle Name</label>
+        <input type="text" class="form-control shadow-sm rounded-2"
+               id="circle_name" name="circle_name"
+               value="{{ circle_name }}" placeholder="Name" required>
+	-->
+	</div>
+	
+      <div class="row">
+        {% if _id|length %}
+        <!-- LEFT CARD: Medium + Catalog -->
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+              <h6 class="mb-0">Catalogs</h6>
+              <button type="button" class="btn btn-sm btn-primary" onclick="_cp.on.AddCatalog();">Add</button>
+            </div>
+            <div class="card-body">
+              <div class="d-flex gap-3 mb-3">
+                <!-- Medium Select -->
+                <div class="flex-fill">
+                  <label class="form-label">Medium</label>
+                  <x-select id='language' class="form-select"
+                    x-value-id="{{language_id}}" x-value-disp="{{language_name}}" 
+                    x-name-id="language_id" x-name-disp="language_name">
+                    <option value="">Select Medium</option>
+                    <option value="en">English</option>
+                    <option value="kn">Kannada</option>
+                    <option value="hi">Hindi</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="mr">Marathi</option>
+                    <option value="bn">Bengali</option>
+                    <option value="ml">Malayalam</option>
+                  </x-select>
+                </div>
+
+                <!-- Catalog Select -->
+                <div class="flex-fill">
+                  <label class="form-label">Catalog</label>
+                  <x-select id="category" class="form-select"
+                    x-value-id="{{ catalog_id }}" x-value-disp="{{ catalog_name }}"
+                    x-name-id="catalog_id" x-name-disp="catalog_name">
+                  </x-select>
+                </div>
+              </div>
+
+              <!-- Catalog Table -->
+              <table class="table table-bordered table-sm mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Medium</th>
+                    <th>Catalog</th>
+                    <th style="width:80px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="circlesLibraryTable">
+                  {% for item in librarys %}
+                  <tr data-cat-id="{{ item.catalog_id }}">
+                    <td>{{ item.language_name }}</td>
+                    <td>{{ item.catalog_name }}</td>
+                    <td>
+                      <button type="button" class="btn btn-danger btn-sm"
+                              onclick="_cp.on.removeCatalog('{{ item.catalog_id }}', this)">Delete</button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CARD: Languages -->
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+              <h6 class="mb-0">Languages</h6>
+              <button type="button" class="btn btn-sm btn-primary" onclick="_cp.on.Addlang();">Add</button>
+            </div>
+            <div class="card-body">
+              <div class="d-flex gap-3 mb-3">
+                <div class="flex-fill">
+                  <label class="form-label">Language</label>
+                  <x-select id='lang' class="form-select"
+                    x-value-id="{{lang_id}}" x-value-disp="{{lang_name}}" 
+                    x-name-id="lang_id" x-name-disp="lang_name">
+                    <option value="">Select Language</option>
+                    <option value="en">English</option>
+                    <option value="kn">Kannada</option>
+                    <option value="hi">Hindi</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="mr">Marathi</option>
+                    <option value="bn">Bengali</option>
+                    <option value="ml">Malayalam</option>
+                  </x-select>
+                </div>
+              </div>
+
+              <!-- Language Table -->
+              <table class="table table-bordered table-sm mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Language</th>
+                    <th style="width:80px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="circleLangTable">
+                  {% for item in languages %}
+                  <tr data-lang-id="{{ item.lang_id }}">
+                    <td>{{ item.lang_name }}</td>
+                    <td>
+                      <button type="button" class="btn btn-danger btn-sm"
+                              onclick="_cp.on.removeLanguage('{{ item.lang_id }}', this)">Delete</button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info mt-4 ms-2">
+          First save the Circle, then edit to add Category or Language selections.
+        </div>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+<!-- Add this style at the top -->
+<style>
+  .main-content {
+    margin-left: 230px; /* Adjust according to your sidebar width */
+    transition: margin-left 0.3s;
+  }
+
+  body.sidebar-collapsed .main-content {
+    margin-left: -50px; /* Adjust for collapsed sidebar */
+  }
+</style>
+
+<!-- Wrap the whole content in main-content for sidebar alignment -->
+<div class="main-content">
+
+  <div id="x-main" class="container-full mt-4">
+    <div class="card shadow-sm rounded-3">
+
+      <div class="card-header d-flex justify-content-between align-items-center" style="height:55px;">
+        <h5 class="mb-0">Program Detail</h5>
+        <div>
+          <button type="button" id="btnSave" class="btn btn-success btn-sm me-2">Save</button>
+          <button type="button" id="btnCancel" class="btn btn-primary btn-sm">Close</button>
+        </div>
+      </div>
+
+      <div class="card-body p-4">
+        <div id="program_form_section">
+          <form id="form_program" method="post">
+            <div class="row g-4">
+
+            <div class="col-md-4">
+              <label class="form-label">Organization Type</label>
+              <x-select id="otype" class="form-select shadow-sm rounded-2"
+                        x-value-id="{{org_type_id}}" x-value-disp="{{org_type_name}}"
+                        x-name-id="org_type_id" x-name-disp="org_type_name" required>
+
+				<option value="">Select Type</option>
+				  <optgroup label="Centers">
+					<option value="NC">Neev Centers (NC)</option>
+					<option value="DA">District Affiliates (DA)</option>
+					<option value="IA">Independent Affiliates (IA)</option>
+				  </optgroup>				  
+				  <optgroup label="Organizations">
+					<option value="INST">Institute</option>
+					<option value="COMP">Company</option>
+					<option value="SCHOOL">School</option>
+					<option value="NPO">Non Profit Org</option>
+					<option value="CSN">Center for Special Needs</option>
+				  </optgroup>
+				</option>
+              </x-select>
+            </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Organization</label>
+                <x-select id="org_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{org_id}}" x-value-disp="{{org_name}}"
+                          x-name-id="org_id" x-name-disp="org_name" required>
+                </x-select>
+              </div>
+			  
+			<div class="col-md-4">
+                <label class="form-label">Circle</label>
+                <x-select id="circle_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{org_circle_id}}" x-value-disp="{{circle_name}}"
+                          x-name-id="circle_id" x-name-disp="circle_name">						  
+                </x-select>
+            </div>
+			  
+			  <div class="col-md-4">
+                <label class="form-label">District</label>
+                <x-select id="dist_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{district_id}}" x-value-disp="{{district_name}}"
+                          x-name-id="district_id" x-name-disp="district_name">
+                </x-select>
+              </div>
+			  			  
+              <div class="col-md-4">
+                <label class="form-label">Program</label>
+                <x-select id="prog_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{prog_id}}" x-value-disp="{{prog_name}}"
+                          x-name-id="prog_id" x-name-disp="prog_name" required>
+                </x-select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Application</label>
+                <x-select id="app_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{app_id}}" x-value-disp="{{app_name}}"
+                          x-name-id="app_id" x-name-disp="app_name" required>
+                </x-select>
+              </div>
+			 
+
+              <div class="col-md-4">
+                <label class="form-label">Status</label>
+                <x-select id="status" class="form-select"
+                          x-value-id="{{status_id}}" x-value-disp="{{status_name}}"
+                          x-name-id="status_id" x-name-disp="status_name">
+                  <option value="">Select Status</option>
+                  <option value="ACT-PUB">Active (Public)</option>
+                  <option value="ACT-PVT">Active (Private)</option>
+                  <option value="IN-ACT">InActive</option>
+                </x-select>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+	
+	
+    <div class="card shadow-sm rounded-3">
+
+      <div class="card-header d-flex justify-content-between align-items-center" style="height:55px;">
+        <h5 class="mb-0">Program Catalog</h5>
+      </div>
+
+      <div class="card-body px-4">
+		  <div id="x-programs">
+		  
+		  </div>
+      </div>
+    </div>
+	
+  </div>
+
+</div>

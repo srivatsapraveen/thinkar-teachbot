@@ -1,0 +1,114 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  
+  <div class="card-header" style="height:45px">
+    <h5 class="float-start ps-2" tkey="school_dtl">School Detail</h5>
+    <button type="button" id="btnCancel" class="btn btn-primary btn-sm float-end ms-2"  tkey="close">Close</button>
+    <button type="button" id="btnSave" class="btn btn-success btn-sm float-end ms-2"  tkey="Save">Save</button>
+</div>
+
+  <div class="card-body">
+	<form method="post" id="school_form">
+	<div class="row">
+		<div class="col-md-3">
+			<label class="form-label" tkey="Partner Name">Partner Name</label>
+			<input type="hidden" class="form-control" id="txt_org_id" value="{{ses.user.members[0].org_id}}" placeholder="" name="partner_id">
+			<input type="text" class="form-control" id="txt_org_name" value="{{ses.user.members[0].org_name}}" placeholder="" name="partner_name" readonly>
+		</div>
+		
+		<!--
+		<div class="col-4">
+			<label class="form-label" tkey="Program Name">Program Name</label>
+			<input type="hidden" class="form-control" id="program_id" value="app04" placeholder="" name="program_id">
+			<input type="text" class="form-control" id="program" value="TeachBot" placeholder="" name="program_name" readonly>	
+		</div>
+		
+		<div class="col-4">
+			<label class="form-label" tkey="Org Type">Org Type</label>
+			<input type="hidden" class="form-control" id="orgtype_id" value="school" placeholder="" name="orgtype_id">
+			<input type="text" class="form-control" id="orgtype" value="School" placeholder="" name="orgtype_name" readonly>	
+		</div>
+	</div>
+	<div class="row mt-2">
+		-->
+		
+		<!-- <div class="col-3"> -->
+			<!-- <label class="form-label" tkey="Circle Name" >Circle Name</label> -->
+			<!-- {% if ses.user.app04.curr_role in ['Circle_Admin','Hub_Admin'] %} -->
+				<!-- <input type="hidden" class="form-control shadow-sm rounded-2" id="txt_circle_id" name="circle_id"> -->
+				<!-- <input type="text" class="form-control" id="txt_circle_name" name="circle_name" readonly> -->
+			<!-- {% else %} -->
+				<!-- <x-select id='circle' class="form-select"  -->
+					<!-- x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}"  -->
+					<!-- x-name-id="circle_id" x-name-disp="circle_name"> -->
+				<!-- </x-select>		 -->
+			<!-- {% endif %}	 -->
+		<!-- </div> -->
+		
+		<div class="col-3">
+			<label class="form-label" tkey="Circle Name" >Circle Name</label>
+			<x-select id='sch_circle' class="form-select" 
+				x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}" 
+				x-name-id="circle_id" x-name-disp="circle_name" required>
+			</x-select>	
+		</div>
+		
+		<div class="col-3">
+			<label class="form-label" tkey="Circle Name" >District Name</label>
+			<x-select id='sch_district' class="form-select" 
+				x-value-id="{{district_id}}" x-value-disp="{{district_name}}" 
+				x-name-id="district_id" x-name-disp="district_name" required>
+			</x-select>	
+		</div>
+				
+		<div class="col-3">
+			<label class="form-label" tkey="Hub Name">Hub Name</label>
+			<x-select id='sch_hub' class="form-select" 
+				x-value-id="{{hub_id}}" x-value-disp="{{hub_name}}" 
+				x-name-id="hub_id" x-name-disp="hub_name" required>
+			</x-select>
+		</div>
+			
+
+		<hr style="margin-top: 30px; margin-bottom: 10px; border-top: 2px solid #28282B;">
+	
+		<div class="col-6">		
+		  <label for="exampleFormControlInput1" class="form-label" tkey="School Name">School Name</label>
+		  <input type="text" class="form-control" id="txt_school_name" value="{{school_name}}" placeholder="School Name" name="school_name" required>
+		</div>
+
+		<div class="col-2">
+		<label class="form-label" tkey="School Status">School Status</label>
+		<x-select id='scl_status' class="form-select" 
+			x-value-id="{{status_id}}" x-value-disp="{{status_name}}" 
+			x-name-id="status_id" x-name-disp="status_name">
+			<option value='' tkey="Select a School Status">School Status</option>
+			<option value='Active' tkey="Active">Active</option>
+			<option value='InActive' tkey="InActive">InActive</option>
+		</x-select>
+		</div>
+
+		<div class="col-2">		
+		  <label for="exampleFormControlInput1" class="form-label" tkey="schoolcode">School Code</label>
+		  <input type="text" class="form-control" id="txt_school_code" value="{{school_code}}" placeholder="School Code" name="school_code">
+		</div>
+		
+		<div class="col-2">		
+		  <label for="exampleFormControlInput1" class="form-label" tkey="pincode">Pin Code</label>
+		  <input type="text" class="form-control" id="txt_pincode" value="{{pincode}}" placeholder="Pin Code" name="pincode">
+		</div>
+
+	    <div class="col-6 mt-2">		
+		  <label for="exampleFormControlInput1" class="form-label" tkey="address">Address</label>
+		  <textarea type="text" class="form-control" id="txt_address" rows=3  placeholder="Principal name and School Address" name="address">{{address}}</textarea>
+		</div>
+		
+		
+    </form>
+	</div>
+  </div>
+</div>
+{% endblock %}
+

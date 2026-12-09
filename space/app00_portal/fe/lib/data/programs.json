@@ -1,0 +1,34 @@
+{
+  "programs": [
+	{
+	  "program_code": "PRG100",
+	  "program_name": "Thinkar Neev",
+	  "program_active": "Y",
+	  "program_apps": [
+		{
+		  "app_code": "00",
+		  "app_name": "Portal",
+		  "app_active": "Y",
+		  "icon": "bi-camera-video",
+		  "url": "/portal",
+		  "description": "Neev Portal to manage the Social Digital Network"
+		}
+	  ]
+	},
+	{
+	  "program_code": "PRG202",
+	  "program_name": "Neev Education",
+	  "program_active": "Y",
+	  "program_apps": [
+		{
+		  "app_code": "24004",
+		  "app_name": "Teachbot",
+		  "app_active": "Y",
+		  "icon": "bi-pencil-square",
+		  "url": "/neev-education/studi",
+		  "description": "Online e_learning Platform"
+		}
+	  ]
+	}
+  ]
+}  

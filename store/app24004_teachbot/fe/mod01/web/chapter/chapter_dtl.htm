@@ -1,0 +1,186 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  
+  <div class="card-header" style="height:45px">
+    <h5 class="float-start ps-2">Chapter Detail</h5>
+    <button type="button" id="btnCancel" class="btn btn-primary btn-sm float-end ms-2">Close</button>
+    <button type="button" id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>
+  </div>
+
+  <div class="card-body">
+    <form method="post" id="chapter_form">
+      
+      <!-- Top Row -->
+      <div class="row mb-3">
+        <div class="col-3">
+          <label class="form-label">Book</label>
+          <input type="hidden" id="book_id" name="book_id">
+          <input type="text" class="form-control" id="txt_book_name" name="book_name" readonly>
+        </div>
+
+        <div class="col-3">
+          <label class="form-label">Grade</label>
+          <input type="hidden" id="grade_id" name="grade_id">
+          <input type="text" class="form-control" id="txt_grade_name" name="grade_name" readonly>
+        </div>
+
+        <div class="col-3">
+          <label class="form-label">Subject</label>
+          <input type="hidden" id="subject_id" name="subject_id">
+          <input type="text" class="form-control" id="txt_subject_name" name="subject_name" readonly>
+        </div>
+
+        <div class="col-3">
+          <label class="form-label">Status</label>
+          <x-select id='status' class="form-select" 
+            x-value-id="{{status_id}}" x-value-disp="{{status_name}}" 
+            x-name-id="status_id" x-name-disp="status_name">
+            <option value=''>Select a Status...</option>
+            <option value='D'>Draft</option>
+            <option value='A'>Approved</option>
+          </x-select>
+        </div>
+      </div>
+
+      <!-- Split Layout -->
+      <div class="row">
+        
+        <!-- LEFT -->
+        <div class="col-md-6">
+
+          <div class="mb-4">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" value="{{title}}" name="title" required>
+          </div>
+
+          <!-- Document -->
+          <div class="mb-3">
+            <label class="form-label">Document</label>
+            <div class="input-group" data-group="d">
+              <input type="file" class="fileUpload" data-group="d" accept=".pdf" style="display:none;">
+              <input type="text" class="form-control txtURL" data-group="d" id="doc" value="{{docurl}}" name="docurl">
+              <span class="input-group-text chkY"><i class="bi bi-check-circle"></i></span>
+              <span class="input-group-text chkN"><i class="bi bi-x-circle"></i></span>
+              <div class="btn btn-outline-secondary btnUpload" data-group="d"><i class="bi bi-cloud-upload"></i></div>
+              <div class="btn btn-outline-secondary btnDelete" data-group="d"><i class="bi bi-trash"></i></div>
+            </div>
+          </div>
+
+          <!-- Video -->
+          <div class="mb-4">
+            <label class="form-label">Video</label>
+            <div class="input-group" data-group="v">
+              <input type="file" class="fileUpload" data-group="v" accept="video/mp4" style="display:none;">
+              <!-- <input type="text" class="form-control txtURL"  data-group="v" id="video" value="{{vidurl}}" name="vidurl"> -->
+			  <input type="text" class="form-control txtURL" data-group="v" id="video" value="{{ vidurl | e }}" name="vidurl">
+              <span class="input-group-text chkY"><i class="bi bi-check-circle"></i></span>
+              <span class="input-group-text chkN"><i class="bi bi-x-circle"></i></span>
+              <div class="btn btn-outline-secondary btnUpload" data-group="v"><i class="bi bi-cloud-upload"></i></div>
+              <div class="btn btn-outline-secondary btnDelete" data-group="v"><i class="bi bi-trash"></i></div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-4">
+            <label class="form-label">Notes</label>
+            <div class="input-group" data-group="n">
+              <input type="file" class="fileUpload" data-group="n" accept=".md" style="display:none;">
+              <input type="text" class="form-control txtURL" data-group="n" id="markdown" value="{{markdownurl}}" name="markdownurl">
+              <span class="input-group-text chkY"><i class="bi bi-check-circle"></i></span>
+              <span class="input-group-text chkN"><i class="bi bi-x-circle"></i></span>
+              <div class="btn btn-outline-secondary btnUpload" data-group="n"><i class="bi bi-cloud-upload"></i></div>
+              <div class="btn btn-outline-secondary btnDelete" data-group="n"><i class="bi bi-trash"></i></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-md-6">
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="desc" rows="5" name="desc">{{desc}}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Prompt</label>
+            <textarea class="form-control" id="prompt" rows="5" name="prompt">{{prompt}}</textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- OTHER FILES -->
+		{% if _id|length %}
+		<div class="row mt-3">
+		  <div class="col-12">
+
+			<div class="card shadow-sm">
+			  <div class="card-header bg-light">
+				<h6 class="mb-0">Other Files Upload</h6>
+			  </div>
+
+			  <div class="card-body">
+
+				<div class="row g-3 align-items-end">
+
+				  <!-- File Type -->
+				  <div class="col-md-3">
+					<label class="form-label">File Type</label>
+					<select class="form-select" id="otherFileType">
+					  <option value="">Select Type...</option>
+					  <!-- <option value="Image">Image</option> -->
+					  <option value="Document">Document</option>
+					  <option value="Video">Video</option>
+					  <option value="Notes">Notes</option>
+					</select>
+				  </div>
+
+				  <!-- Title -->
+				  <div class="col-md-3">
+					<label class="form-label">Title</label>
+					<input type="text" class="form-control" id="otherFileTitle">
+				  </div>
+
+				  <!-- Upload (SAME STYLE AS DOC) -->
+				<div class="col-md-4">
+				  <label class="form-label">File / URL</label>
+				  <div class="input-group" data-group="o">
+					<input type="file" class="fileUpload" data-group="o" style="display:none;">
+					<input type="text" class="form-control txtURL" data-group="o" id="otherFileUpload" placeholder="Paste link or upload">
+					<span class="input-group-text chkY"><i class="bi bi-check-circle"></i></span>
+					<span class="input-group-text chkN"><i class="bi bi-x-circle"></i></span>
+					<div class="btn btn-outline-secondary btnUpload" data-group="o"><i class="bi bi-cloud-upload"></i></div>
+					<div class="btn btn-outline-secondary btnDelete" data-group="o"><i class="bi bi-trash"></i></div>
+				  </div>
+				</div>
+
+				  <!-- Upload Button -->
+				  <div class="col-md-2 d-grid">
+					<button type="button" class="btn btn-success" id="uploadOtherFiles">
+					  <i class="bi bi-upload me-1"></i> Upload
+					</button>
+				  </div>
+
+				</div>
+
+				<hr class="my-4">
+
+				<!-- LIST -->
+				<h6 class="mb-3">Uploaded Files</h6>
+				<div id="x-otherfiles"></div>
+
+			  </div>
+			</div>
+
+		  </div>
+		</div>
+		{% endif %}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

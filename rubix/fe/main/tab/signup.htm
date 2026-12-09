@@ -1,0 +1,65 @@
+{% extends "fe/rubix/main/base/base_tab.htm" %}
+{% block main %}
+<div id='x-main' class="container-full mt-5 p-3">
+<div class="container-md">
+
+<div id='x-contest' class="container-float">
+    <div class="row">
+        <div class="col-3">
+	       <h3 class="float-start" tkey="sign_up">Sign up</h3>
+        </div>
+    </div>
+</div>
+
+<div id='x-challenge' class="container-float">
+<form method="post" id="signup_form">
+
+	<div class="row">
+		<input type="hidden" class="form-control" id="txt_org_id" value="{{ses.user._id}}" placeholder="" name="org_id">
+		<input type="hidden" class="form-control" id="txt_org_name" value="{{ses.user.org_name}}" placeholder="" name="org_name">
+		
+		<input type="hidden" class="form-control" id="txt_program_id" value="{{ses.user.program_id}}" placeholder="" name="program_id">
+		<input type="hidden" class="form-control" id="txt_program_name" value="{{ses.user.program_name}}" placeholder="" name="program_name">
+		
+		<input type="hidden" class="form-control" id="txt_partner_id" value="{{ses.user.partner_id}}" placeholder="" name="partner_id">
+		<input type="hidden" class="form-control" id="txt_partner_name" value="{{ses.user.partner_name}}" placeholder="" name="partner_name">
+		
+		<input type="hidden" class="form-control" id="txt_app_id" value="{{ses.user.app_id}}" placeholder="" name="app_id">
+		<input type="hidden" class="form-control" id="txt_app_name" value="{{ses.user.app_name}}" placeholder="" name="app_name">
+		
+		<input type="hidden" class="form-control" id="txt_role_id" value="app02-patient" placeholder="" name="role_id">
+		<input type="hidden" class="form-control" id="txt_role_name" value="Patient" placeholder="" name="role_name">
+
+
+	
+		<div class="col-3">		
+		  <label for="exampleFormControlInput1" tkey="user_name">User Name</label>
+		  <input type="text" class="form-control" id="username" value="{{display_name}}" placeholder="Enter Name" name="display_name">
+		</div>		
+				
+		<div class="col-3">
+			<label for="exampleFormControlInput1" tkey="e-mail">E-mail</label>
+			<input type="text" id="email" class="form-control" value="{{email}}" placeholder="Enter email" name="email">			
+		</div>		
+				
+		<div class="col-3">
+			<label for="exampleFormControlInput1" tkey="Phone_number">Phone Number</label>
+			<input type="text" id="phnum" class="form-control" value="{{phnn}}" placeholder="Enter Phone Number" name="phnn">
+		</div>			
+			
+		<div class="col-3">
+		  <label for="exampleFormControlInput1"  tkey="pwd">Password</label>
+		  <input type="password" class="form-control" id="pwd" value="{{pwd}}" placeholder="Enter Password" name="pwd">
+		</div>
+		
+		<div class="mt-4 mx-auto">
+		    <button type="button" class="btn btn-primary float-end mx-2" id="signup"  tkey="sign_up">Sign up</button>
+		</div>
+
+	</div>
+
+</form>
+</div>
+
+
+{% endblock %}

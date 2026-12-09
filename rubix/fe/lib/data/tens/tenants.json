@@ -1,0 +1,135 @@
+{
+  "reindeer-composed-multiply.ngrok-free.app":"localhost",
+  "localhost": {
+    "debug": true,
+    "res": "001",
+    "org": "001",
+    "app": "app00",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "/neev/web": {
+        "title": "Thinkar Neev",
+        "page": "web.login",
+        "circle": "any"
+      },
+      "/neev/mob": {
+        "title": "Thinkar Neev",
+        "page": "mob.login",
+        "circle": "any"
+      },
+      "/circles/gj": {
+        "title": "Thinkar Gujarat",
+        "page": "web.login",
+        "circle": "gj"
+      },
+      "/circles/ap": {
+        "title": "Thinkar Andhra",
+        "page": "web.login",
+        "circle": "ap"
+      },
+      "/circles/kn": {
+        "title": "Thinkar Karnataka",
+        "page": "web.login",
+        "circle": "kn"
+      },
+      "default": {
+        "title": "Thinkar Foundation",
+        "page": "web.site",
+        "circle": "any"
+      }
+    }
+  },
+  "teachbotv2.thinkar.org": {
+    "debug": false,
+    "res": "002",
+    "org": "002",
+    "app": "app04",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "/circles/gj": {
+        "title": "TeachBot Gujarat",
+        "page": "web.login",
+        "circle": "gj"
+      },
+      "/circles/ap": {
+        "title": "TeachBot Andhra",
+        "page": "web.login",
+        "circle": "ap"
+      },
+      "/circles/kn": {
+        "title": "TeachBot Karnataka",
+        "page": "web.login",
+        "circle": "kn"
+      },
+      "default": {
+        "title": "TeachBot",
+        "page": "web.login",
+        "circle": "any"
+      }
+    }
+  },
+  "teachbot.osaat.org": "@teachbotv2.thinkar.org",
+  "osaat.thinkar.org": "@teachbotv2.thinkar.org",
+  "dchdho.thinkar.org": {
+    "debug": false,
+    "res": "003",
+    "org": "003",
+    "app": "app04",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "/circles/mh": {
+        "title": "Vidya Maharashtra",
+        "page": "web.login",
+        "circle": "ap"
+      },
+      "/circles/kn": {
+        "title": "Vidya Karnataka",
+        "page": "web.login",
+        "circle": "kn"
+      },
+      "default": {
+        "title": "Vidya",
+        "page": "web.login",
+        "circle": "any"
+      }
+    }
+  },
+  "aucare.thinkar.org": {
+    "debug": true,
+    "res": "004",
+    "org": "004",
+    "app": "app12",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "default": {
+        "title": "AuCare",
+        "page": "web.login",
+        "circle": "any"
+      }
+    }
+  },
+  "neev.thinkar.org": {
+    "debug": true,
+    "res": "001",
+    "org": "001",
+    "app": "app00",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "default": {
+        "title": "Thinkar Neev",
+        "page": "web.login",
+        "circle": "any"
+      },
+      "/neev/mob": {
+        "title": "Thinkar Neev",
+        "page": "mob.login",
+        "circle": "any"
+      }
+    }
+  }
+}

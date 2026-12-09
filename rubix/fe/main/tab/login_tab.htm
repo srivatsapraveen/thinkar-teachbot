@@ -1,0 +1,35 @@
+{% extends "fe/rubix/main/base/base_tab.htm" %}
+
+{% block main %}
+<main class="container-full bg-secondary text-light">
+    <div id='x-main' class="container-fluid mt-5 bg-secondary text-light p-0" style="min-height: 100vh;">
+        <div class="row align-middle" style="height: 100%;">
+            <div class="card login-card bg-secondary text-light w-100">
+                <h5 class="card-title p-4" id='ent_id'></h5>
+                <div id="logincard">		
+                    <!-- Phone Input Section -->
+                    <div class="card-body mx-auto" style="display: block; margin-top: 100px; max-width: 300px;" id="ph">
+                        <h5 class="card-title text-center mb-2" tkey="Phone_number">Enter your Phone Number</h5>
+                        <input type="text" class="form-control w-100" id="inuserid" placeholder="Enter phone" name="userid">
+
+                        <div class="mt-4 mx-auto">
+                            <button type="button" class="btn btn-primary text-center float-end" onclick="_cp.on.show_info('otp');" tkey="next">Next</button>
+                        </div>
+                    </div>	
+                    
+                    <!-- OTP Section -->
+                    <div class="card-body mx-auto" style="display: none; margin-top: 100px; max-width: 300px;" id="otp">
+                        <h5 class="card-title text-center mb-2" tkey="pwd">Enter Password</h5>
+                        <input type="password" class="form-control w-100" id="inpwd" placeholder="Enter pwd" name="pwd">
+
+						<div class="mt-4 mx-auto">
+                            <button type="button" class="btn btn-primary text-center float-start" onclick="_cp.on.show_info('ph');" tkey="back">Back</button>
+                            <button type="button" class="btn btn-primary text-center float-end" id="btnLogin" tkey="login">Login</button>		  
+                        </div>
+                    </div>
+                </div>
+            </div>			
+        </div>  
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+  <div class="card-header" style="height:auto">
+    <div class="d-flex flex-wrap justify-content-between align-items-center px-2">
+      <h5 class="">Book List</h5>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div>
+          <x-filter id='cat_type' class="form-select form-select-sm mx-2">
+            <option value='ORG'>Organization Library</option>
+            <option value='PUB'>Public Library</option>
+          </x-filter> 
+        </div>
+
+        <div style="width:150px">
+          <x-filter id='lib_catalog' class="form-select form-select-sm mx-2">
+          </x-filter>
+        </div>
+
+        <div style="width:150px">
+		  <x-filter id='fil_year' class="form-select form-select-sm mx-2">
+			<option value="">All Years</option>
+			<option value="2025">2025-26</option>
+			<option value="2026">2026-27</option>
+			<option value="2027">2027-28</option>
+		  </x-filter>
+		</div>
+		
+		<div style="width:150px">
+          <x-filter id='fil_subject' class="form-select form-select-sm mx-2">
+          </x-filter>
+        </div>
+
+        <div style="width:150px">
+          <x-filter id='fil_grade' class="form-select form-select-sm mx-2">
+          </x-filter>
+        </div>
+
+        <!-- Uncomment if needed
+        <div class="input-group input-group-sm" style="width:200px">
+          <input id="txtSearch" type="text" class="form-control" aria-label="Search" placeholder="Type to search">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+        </div>
+        -->
+
+        <div class="btn btn-primary btn-sm mx-2" data-nav='store.book_dtl'>
+          <i class="bi bi-dpad"></i> Add
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="x-books" class="px-2">
+    <!-- Cards will be rendered here -->
+  </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,74 @@
+<style>
+  .main-content {
+    margin-left: 230px; 
+    transition: margin-left 0.3s;
+  }
+
+  body.sidebar-collapsed .main-content {
+    margin-left: -30px; 
+  }
+
+  #x-programs {
+    overflow-x: auto;
+  }
+</style>
+
+<!-- Wrap entire content in a main-content container -->
+<div class="main-content">
+  <div id="x-main" class="container-fluid1 mt-4">
+    <div class="card shadow-sm rounded-3">
+      
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">Programs</h5>
+        
+        <div class="d-flex align-items-center gap-2">
+
+		  <!-- Org Type Filter -->
+		  <div style="width: 200px;">
+		    <x-select id="otype" class="form-select shadow-sm rounded-2 form-select-sm"
+					x-value-id="{{org_type_id}}" x-value-disp="{{org_type_name}}"
+					x-name-id="org_type_id" x-name-disp="org_type_name" required>
+
+				<option value="">Select Type</option>
+				  <optgroup label="Centers">
+					<option value="NC">Neev Centers (NC)</option>
+					<option value="DA">District Affiliates (DA)</option>
+					<option value="IA">Independent Affiliates (IA)</option>
+				  </optgroup>				  
+				  <optgroup label="Organizations">
+					<option value="INST">Institute</option>
+					<option value="COMP">Company</option>
+					<option value="SCHOOL">School</option>
+					<option value="NPO">Non Profit Org</option>
+					<option value="CSN">Center for Special Needs</option>
+				  </optgroup>
+				</option>
+		    </x-select>
+		  </div>
+		
+          <!-- Org Filter -->
+          <div style="width: 200px;">
+            <x-filter id="org_filter" class="form-select form-select-sm"></x-filter>
+          </div>
+
+          <!-- Search Input -->
+          <div class="input-group input-group-sm" style="width: 250px;">
+            <input id="searchprograms" type="text" class="form-control" placeholder="Search Programs" aria-label="Search">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+          </div>
+
+          <!-- Add Button -->
+          <button id="btnAdd" class="btn btn-primary btn-sm d-flex align-items-center justify-content-center" 
+                  style="width: 60px; height: 30px;" title="Add New">
+            <i class="bi bi-dpad"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="x-programs" class="card-body px-3 py-2">
+        <!-- Program list will be rendered here -->
+      </div>
+
+    </div>
+  </div>
+</div>

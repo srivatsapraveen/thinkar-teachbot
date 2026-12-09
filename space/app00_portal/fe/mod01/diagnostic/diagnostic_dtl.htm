@@ -1,0 +1,92 @@
+{% extends "fe/app/00/main/base/base_web.htm" %}
+
+{% block main %}
+<div class="container-full m-0 p-0">
+  <div class="row m-2">
+    <div class="col-md-6">
+		<h4 class="fw-bold text-dark mb-1">Diagnostic Detail</h4>
+		<p class="text-muted small">Manage language, speech recognition, speech synthesis, and system information</p>
+	</div>
+	<div class="col-md-6" style="display:none">
+		<button id='btnDebug' class="btn btn-secondary btn-sm float-end ms-3 me-0">Debug Info</button>		
+		<button id='btnSpeech' class="btn btn-secondary btn-sm float-end ms-3 me-0">Speech Info</button>		
+		<button id="btnSystem" class="btn btn-secondary btn-sm float-end">System Info</button>
+	</div>
+  </div>
+  
+    <div id="infoSystem" class="col-md-12">
+      <div class="bg-white p-2 rounded-4 shadow">
+        <h6 class="fw-semibold mb-3">System Information</h6>
+        <div class="overflow-auto">
+          <ul class="list-group small" id="systemInfo">
+            <li class="list-group-item"><strong>Speech Recognition:</strong> <span id="infoRecognition">-</span></li>
+            <li class="list-group-item"><strong>Speech Synthesis:</strong> <span id="infoSynthesis">-</span></li>
+            <li class="list-group-item"><strong>OS:</strong> <span id="infoOS">-</span></li>
+			<li class="list-group-item"><strong>Window Size:</strong> <span id="infoSize">-</span></li>
+			<li class="list-group-item"><strong>Network:</strong> <span id="infoNetwork">-</span></li>
+            <li class="list-group-item"><strong>Browser:</strong> <span id="infoBrowser">-</span></li>
+            <li class="list-group-item"><strong>Geo Location / IP:</strong> <span id="infoGeo">-</span></li>
+            <li class="list-group-item"><strong>Last Updated:</strong> <span id="infoLastDate">-</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>  
+
+    <div id="infoSpeech" class="col-md-12">
+      <div class="bg-white p-4 rounded-4 shadow">
+        <h6 class="fw-semibold mb-3">Language & Output</h6>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="language" class="form-label small text-muted">Language</label>
+            <select id="language" class="form-select rounded-3 shadow-sm">
+              <option value="">Select a language</option>
+              <option value="en">English</option>
+			  <option value="as">Assamese</option>
+              <option value="bn">Bengali</option>
+              <option value="gu">Gujarati</option>
+              <option value="hi">Hindi</option>
+              <option value="kn">Kannada</option>
+              <option value="ml">Malayalam</option>
+              <option value="mr">Marathi</option>
+              <option value="or">Odia</option>
+              <option value="pa">Punjabi</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="ur">Urdu</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="speak" class="form-label small text-muted">Speak Voice</label>
+            <select id="speak" class="form-select rounded-3 shadow-sm"></select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="speechResult" class="form-label small text-muted">Speech Output</label>
+          <textarea id="speechResult" class="form-control rounded-3 shadow-sm" rows="4" placeholder="Your speech will appear here..."></textarea>
+        </div>
+
+      <div class="bg-white p-0 m-0">
+        <button id="btnSpeak" type="button" class="btn btn-success rounded-2 shadow-sm px-4 fw-semibold">Speak</button>
+        <button id="btnStop" type="button" class="btn btn-danger rounded-2 shadow-sm px-4 fw-semibold">Stop</button>
+        <button id="btnPlay" type="button" class="btn btn-primary rounded-2 shadow-sm px-4 fw-semibold">Play</button>
+        <button id="btnClear" type="button" class="btn btn-outline-secondary rounded-2 shadow-sm px-4 fw-semibold">Clear</button>
+        <button type="button" class="btn btn-outline-secondary rounded-2 shadow-sm px-4 fw-semibold">V5</button>
+      </div>
+
+      </div>
+
+    </div>
+
+
+    <div id="infoDebug" class="col-md-12">
+      <div class="bg-white p-2 rounded-4 shadow">
+        <h6 class="fw-semibold mb-3">Debug Information</h6>
+        <div id="debugResult">
+			No Debug Info for now.
+        </div>
+      </div>
+    </div> 
+</div>
+
+{% endblock %}

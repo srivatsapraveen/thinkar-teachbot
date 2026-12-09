@@ -1,0 +1,38 @@
+{% extends "fe/app/24004/main/base/staff_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  
+  <div class="card-header" style="height:45px">
+    <h5 class="float-start ps-2" tkey="Section Detail">Section Detail</h5>
+    <button type="button" id="btnCancel" class="btn btn-primary btn-sm float-end ms-2" tkey="Close">Close</button>
+    <button type="button" id="btnSave" class="btn btn-success btn-sm float-end ms-2" tkey="Save">Save</button>
+</div>
+
+  <div class="card-body">
+	<form method="post" id="section_form">
+
+	<div class="row">
+		
+		<div class="col-3">
+			<label class="form-label" tkey="Grades">Grades</label>
+			<x-select id='grade' class="form-select" 
+				x-value-id="{{grade_id}}" x-value-disp="{{grade_name}}" 
+				x-name-id="grade_id" x-name-disp="grade_name">
+			</x-select>
+		</div>
+
+		<div class="col-3">
+		  <input type="hidden" class="form-control" id="txt_org_id" value="{{org_id}}" placeholder="" name="org_id">
+		  <input type="hidden" class="form-control" id="txt_org_name" value="{{org_name}}" placeholder="" name="org_name">
+
+		  <label class="form-label" tkey="Section">Section</label>
+		  <input type="text" class="form-control" id="exampleFormControlInput1" value="{{section}}" placeholder="Section" name="section" required>
+		</div>
+	
+	</div>
+	</form>
+  </div>
+</div>
+{% endblock %}
+

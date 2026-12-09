@@ -1,0 +1,88 @@
+_cp = _app.curr_page;
+_cp.data = {};
+_cp.on = {};
+
+_cp.init = function(){
+
+	_cp.views.page = './fe/app/25015/mod01/web/hackathon/hackathon_dtl.htm';
+	_cp.api.item = '/be/app/25015/api/app25015_neev_challenge/be/mod01/hackathon/';
+
+	if (_cp.params !== ''){
+		_app.get(_cp.api.item + _cp.params, function(item_data){
+			_cp.render_page(_cp.views.page, item_data);
+			_cp.load();
+		});
+	}
+	else{
+		_cp.render_page(_cp.views.page, '');
+		_cp.load();
+	}
+};
+
+_cp.load = function(){
+
+	var orgId = _app.curr_ses.user.org_id;
+
+	// District auto set from session
+	$('#district_id').val(_app.curr_ses.user.members[0].district_id);
+	$('#district_name').val(_app.curr_ses.user.members[0].district_name);
+
+	// ---------------- Season ----------------
+	_app.get(
+		'/be/app/25015/api/app25015_neev_challenge/be/mod01/season?org=' + orgId,
+		function(season_data){
+			_cp.data.seasons = season_data.seasons || [];
+			season.init(_cp.data.seasons, 'Select Season', '_id', 'season_name', ':auto');
+		}
+	);
+
+	// ---------------- Center ----------------
+	_app.get(
+		'/be/app/25015/api/app25015_neev_challenge/be/mod01/org?type=CR&org=' + orgId,
+		function(data){
+
+			_cp.data.centers = data.orgs || [];
+
+			cen.init(
+				_cp.data.centers,
+				'Select Center',
+				'_id',
+				'center_name',
+				':auto'
+			);
+
+			// 🔥 Center change event bind
+			_app.bind_event('#cen','change',_cp.on.center_change);
+		}
+	);
+
+	// ---------------- Buttons ----------------
+	_app.bind_event('#btnCancel','click',_cp.on.Cancel);
+	_app.bind_event('#btnSave','click',_cp.on.Save);
+
+};
+
+
+// ==================================================
+// 🔥 CENTER CHANGE FUNCTION
+// ==================================================
+
+// ==================================================
+// SAVE & CANCEL
+// ==================================================
+
+_cp.on.Cancel = function(){
+	_app.nav_page('store.hackathon_lst');
+	return false;
+};
+
+_cp.on.Save = function(){
+	_app.post_form($('#form_hack'), _cp.api.item + _cp.params, function(){
+		_app.nav_page('store.hackathon_lst');
+	});
+	return false;
+};
+
+
+// INIT
+_cp.init();

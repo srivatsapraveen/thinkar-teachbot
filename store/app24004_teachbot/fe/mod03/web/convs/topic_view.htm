@@ -1,0 +1,139 @@
+{% if ses.app.member.role_id in ['MEMBER'] %}
+{% extends "fe/app/24004/main/base/staff_base.htm" %}
+{% else %}
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+{% endif %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+  <div class="card-header" style="height:45px">
+	<h5 class="float-start ps-2" tkey="BookChapters">Chapter Details</h5>
+	<div id="btnClose" class="button btn btn-primary btn-sm float-end ms-2"> Close</div>		
+  </div>
+  
+ <div class="row m-0">
+    <!-- 📱 Sidebar Panel (Web) -->
+    <div class="col-lg-3 d-none d-lg-block">
+      <div class="row row-cols-2 g-3 pt-3">
+        <div class="col-12">
+			<h5>{{title}}</h5>		
+	    </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('details')">
+            <i class="bi bi-info-circle fs-3"></i><br>Details
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('doc')">
+            <i class="bi bi-file-earmark-text fs-3"></i><br>Document
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('vid')">
+            <i class="bi bi-camera-video fs-3"></i><br>Video
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('notes')">
+            <i class="bi bi-journal-text fs-3"></i><br>Highlights
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('ask')">
+            <i class="bi bi-question-circle fs-3"></i><br>Ask
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('quiz')">
+            <i class="bi bi-list-check fs-3"></i><br>Quiz
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('read')">
+            <i class="bi bi-book fs-3"></i><br>Read
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-outline-info w-100" onclick="_cp.on.show('test')">
+            <i class="bi bi-pencil-square fs-3"></i><br>Comprehension
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 📗 Main Content (Web) -->
+    <div class="col-lg-9 px-3 mb-3 mt-3 d-none d-lg-block">
+      <div id="content_view_id">
+        <h4>Welcome</h4>
+        <p>Select an option from the left panel.</p>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- 📱 Mobile Panel -->
+  <div class="d-lg-none p-3" id="mobilePanel">
+    <div class="row row-cols-2 g-3">
+      <div class="col-12">
+		<h5>{{title}}</h5>		
+	  </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('details')">
+          <i class="bi bi-info-circle fs-3"></i><br>Details
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('doc')">
+          <i class="bi bi-file-earmark-text fs-3"></i><br>Document
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('vid')">
+          <i class="bi bi-camera-video fs-3"></i><br>Video
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('notes')">
+          <i class="bi bi-journal-text fs-3"></i><br>Notes
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('ask')">
+          <i class="bi bi-question-circle fs-3"></i><br>Ask
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('quiz')">
+          <i class="bi bi-list-check fs-3"></i><br>Quiz
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('read')">
+          <i class="bi bi-book fs-3"></i><br>Read
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-outline-info w-100" onclick="_cp.on.show('test')">
+          <i class="bi bi-pencil-square fs-3"></i><br>Test
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📱 Mobile Content View -->
+  <div class="d-lg-none p-3 d-none" id="mobileContent">
+	  <div style="height:45px">
+		<button class="btn btn-primary btn-sm ms-2 float-start" onclick="_cp.on.back()"> 
+			<i class="bi bi-arrow-left"></i> 
+		</button>	
+		<h5 class="ps-2 float-start">{{title}}</h5>
+			
+	  </div>
+
+	  <div id="mobileContentView" class="px-3"></div>
+  </div> 
+</div>
+
+{% endblock %}

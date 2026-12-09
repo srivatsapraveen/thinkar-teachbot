@@ -1,0 +1,32 @@
+{
+	"country": "India",
+	"board": "CBSE",
+	"medium": ["English", "Hindi"],
+	"states": [
+		{
+			"state": "Karnataka",
+			"board": "Karnataka School Examination and Assessment Board",
+			"medium": ["Kannada", "English"]
+		},
+		{
+			"state": "Telangana",
+			"board": "Telangana Board of Secondary Education",
+			"medium": ["Telugu", "English"]
+		},
+		{
+			"state": "Tamil Nadu",
+			"board": "Tamil Nadu Board of Secondary Education",
+			"medium": ["Tamil", "English"]
+		},
+		{
+			"state": "Andhra Pradesh",
+			"board": "Board of Secondary Education Andhra Pradesh",
+			"medium": ["Telugu", "English"]
+		},
+		{
+			"state": "Kerala",
+			"board": "Kerala Board of Public Examinations",
+			"medium": ["Malayalam", "English"]
+		}
+	]
+}

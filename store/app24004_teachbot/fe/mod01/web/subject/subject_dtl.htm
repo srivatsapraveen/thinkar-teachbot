@@ -1,0 +1,44 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  
+	<div class="card-header" style="height:45px">
+		<h5 class="float-start ps-2">Subject Detail</h5>
+		<button type="button" id="btnCancel" class="btn btn-primary btn-sm float-end ms-2">Close</button>
+		{% if not ses.app.staff.circle_id %}
+			<button type="button" id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>
+		{% endif %}
+	</div>
+
+	<div class="card-body">
+		<form method="post" id="subject_form">
+			<div class="row">
+			
+				<div class="col-3">		
+					<label for="exampleFormControlInput1" class="form-label">Subject Title</label>
+					<input type="text" class="form-control" id="txtsubtitle" value="{{title}}" placeholder="Subject Title" name="title" required>
+				</div>
+
+				<div class="col-3">		
+					<label for="exampleFormControlInput1" class="form-label">Description</label>
+					<input type="text" class="form-control" id="txtdesc" value="{{desc}}" placeholder="Description" name="desc" required>
+				</div>
+				
+				<div class="col-3">
+					<label class="form-label">Learning</label>
+					<x-select id='learning' class="form-select" 
+						x-value-id="{{learning_id}}" x-value-disp="{{learning_name}}" 
+						x-name-id="learning_id" x-name-disp="learning_name">
+						<option value=''>Select a Learning...</option>
+						<option value='Language'>Language</option>
+						<option value='Subject'>Subject</option>
+					</x-select>
+				</div>
+				
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}
+

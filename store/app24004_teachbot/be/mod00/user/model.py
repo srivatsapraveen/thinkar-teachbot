@@ -1,0 +1,46 @@
+import uuid
+from uuid import UUID
+from datetime import date
+from typing import Optional, Dict, List
+from pydantic import BaseModel, Field, Json
+
+class m_userAccount(BaseModel):
+    id: UUID = Field(default_factory=uuid.uuid4, alias="_id")
+    display_name:str=Field(...)
+    email:str=Field(...)
+    phone:str=Field(...)
+    pwd:str=Field(...)
+
+class m_appUserCreate(m_userAccount):
+    user_id:str = Field(...)
+    org_id:str=Field(...)
+    org_name:str=Field(...)
+    role_id:str=Field(...)
+    role_name:str=Field(...)
+    app_role_id:str=Field(...)
+    app_role_name:str=Field(...)
+    circle_id:str=Field(...)
+    circle_name:str=Field(...)
+    district_id:str=Field(...)
+    district_name:str=Field(...)
+    hub_id: str=Field(...)
+    hub_name: str=Field(...)
+    org_partner_id:str=Field(...)
+    org_partner_name:str=Field(...)
+
+class m_appUserUpdate(m_userAccount):
+    user_id:Optional[str] = None
+    org_id:Optional[str] = None
+    org_name:Optional[str] = None
+    role_id:Optional[str] = None
+    role_name:Optional[str] = None
+    app_role_id:Optional[str] = None
+    app_role_name:Optional[str] = None
+    circle_id:Optional[str] = None
+    circle_name:Optional[str] = None
+    district_id:Optional[str] = None
+    district_name:Optional[str] = None
+    hub_id: Optional[str] = None
+    hub_name: Optional[str] = None
+    org_partner_id:Optional[str] = None
+    org_partner_name:Optional[str] = None

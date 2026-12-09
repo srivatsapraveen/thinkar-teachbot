@@ -1,0 +1,65 @@
+{% if ses.app.member.role_id in ['MEMBER'] %}
+{% extends "fe/app/24004/main/base/staff_base.htm" %}
+{% else %}
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+{% endif %}
+
+{% block body %}
+<div id='x-main' class="container-full mt-5 p-3">
+
+<div class="row">
+<h5 id="lbl" class="float-start mx-2">Activity Summary Report</h5>
+
+<div class="col-12 m-2">
+<div class="row">
+
+<!-- ================= TOTAL ================= -->
+<div class="col-6">
+    <h5>{{total_count}} Activity(s) Overall</h5>
+
+    <table class="table" id="tbl_total">
+        <thead>
+            <tr>
+                <th scope="col">Activity Type</th>
+                <th scope="col">Count</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in total_summary %}
+            <tr>
+                <td>{{ item._id }}</td>
+                <td>{{ item.activity_count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ================= RECENT ================= -->
+<div class="col-6">
+    <h5>{{recent_count}} Activity(s) in the last 15 days</h5>
+
+    <table class="table" id="tbl_recent">
+        <thead>
+            <tr>
+                <th scope="col">Activity Type</th>
+                <th scope="col">Count</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in recent_summary %}
+            <tr>
+                <td>{{ item._id }}</td>
+                <td>{{ item.activity_count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+{% endblock %}
+

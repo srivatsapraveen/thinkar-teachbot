@@ -1,0 +1,31 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+  <div class="card-header" style="height:45px; display: flex; align-items: center;">
+    <h5 class="float-start me-auto">Catalogs</h5>
+	
+	<div class="float-end me-3">
+		<x-filter id='catalog' class="form-select form-select-sm mx-2">
+			<option value='ORG'>Organization Library</option>
+			<option value='PUB'>Public Library</option>
+		</x-filter> 
+	</div>
+	
+    <div class="input-group input-group-sm mx-1" style="width:200px;">
+      <input id="searchlibrarys" type="text" class="form-control" aria-label="Search" placeholder="Type to search">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+    </div>
+	{% if not ses.app.staff.circle_id %}
+		<div id="btnAdd" class="btn btn-primary btn-sm ms-2"><i class="bi bi-dpad"></i> Add</div>
+	{% endif %}
+	
+  </div>
+
+  <div id="x-librarys" class="py-0 ps-4 px-1" style="width:99.4%">
+    <!-- Table will be rendered here -->
+  </div>  
+
+</div>
+{% endblock %}

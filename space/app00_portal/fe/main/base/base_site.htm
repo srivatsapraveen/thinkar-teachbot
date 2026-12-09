@@ -1,0 +1,45 @@
+{% block header %}
+<div id='x-header'>
+	<nav class="navbar navbar-expand navbar-dark fixed-top bg-dark p-1" style="height: 42px;" >
+    <div class="nav-header">	
+		<img class="p-1" style="height: 40px;" src="/app00/fe/lib/data/tens/001/logo.png"></img>			        
+		<span class="d-md-inline text-white" id="net_name" tkey="thinkar_neev">Thinkar Neev</span> 
+    </div>
+	
+	<div class="collapse navbar-collapse" id="x-navbar">
+	  <ul class="navbar-nav ms-auto pe-3">	 
+		<!-- <li class="dropdown"> -->
+			<!-- <a class="nav-link" href="/" id="navHome"> -->
+				<!-- <span class="d-md-inline text-white" id="net_name">About</span> -->
+			<!-- </a>				 -->
+		<!-- </li>	 -->
+		<li class="dropdown">
+			<a class="nav-link" href="/neev">
+				<span class="d-md-inline text-white" id="net_neev" tkey="neev">Neev</span>
+			</a>				
+		</li>		
+		
+		<li class="dropdown" href="/neev">
+			<a class="nav-link">
+				<span class="d-md-inline text-white"  onclick="launch('/fe/main/index_mob.htm?2','mob');return false;" tkey="mobile">Mobile</span>
+			</a>				
+		</li>
+		
+		
+
+	  </ul>
+	</div>
+
+	</nav>
+</div>
+{% endblock %}
+
+{% block main %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-dark p-1" style="height:30px">
+	<p class="text-light text-small mt-3">&copy; Powered by <span class="text-light">Thinkar Neev</span></p>
+</footer>
+{% endblock %}

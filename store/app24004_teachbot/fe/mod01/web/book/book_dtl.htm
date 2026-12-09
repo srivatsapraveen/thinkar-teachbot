@@ -1,0 +1,121 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+	<div class="card-header" style="height:45px">
+		<h5 class="float-start ps-2">Book Detail</h5>
+		<button type="button" class="btn btn-primary btn-sm float-end ms-2" id='btnCancel'>Close</button>
+		<button id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>
+		{% if _id|length %}
+			<button onclick="_cp.on.Manage_chapters('{{_id}}');" class="btn btn-success btn-sm float-end ms-2">Manage Chapters</button>
+		{% endif %}
+	</div>
+
+	<div class="card-body">
+		<form method="post" id="book_form">
+			<input type="hidden" id="org_id" value="{{ses.user.members[0].org_id}}" name="org_id">
+			<input type="hidden" id="org_name" value="{{ses.user.members[0].org_name}}" name="org_name">
+
+			<div class="row">
+
+				<div class="col-3">
+					<label class="form-label">Title</label>
+					<input type="text" class="form-control" id="book_name" value="{{title}}" placeholder="Title" name="title" required>
+				</div>
+
+				<div class="col-3">
+					<label class="form-label">Grade</label>
+					<x-select id='book_grade' class="form-select"
+						x-value-id="{{grade_id}}" x-value-disp="{{grade_name}}"
+						x-name-id="grade_id" x-name-disp="grade_name">
+					</x-select>
+				</div>
+
+				<div class="col-3">
+					<label class="form-label">Subject</label>
+					<x-select id='book_subject' class="form-select"
+						x-value-id="{{subject_id}}" x-value-disp="{{subject_name}}"
+						x-name-id="subject_id" x-name-disp="subject_name">
+					</x-select>
+				</div>
+
+				<div class="col-3">
+					<label class="form-label">Language</label>
+					<x-select id='book_language' class="form-select"
+						x-value-id="{{lang_id}}" x-value-disp="{{lang_name}}"
+						x-name-id="lang_id" x-name-disp="lang_name" required>
+						<option value="">Select Language</option>
+						<option value="en">English</option>
+						<option value="kn">Kannada</option>
+						<option value="hi">Hindi</option>
+						<option value="ta">Tamil</option>
+						<option value="te">Telugu</option>
+						<option value="gu">Gujarati</option>
+						<option value="mr">Marathi</option>
+						<option value="bn">Bengali</option>
+						<option value="ml">Malayalam</option>
+					</x-select>
+				</div>
+
+				<div class="col-6 mt-3">
+					<label class="form-label">Catalog Name</label>
+					<x-select id='book_catalog' class="form-select"
+						x-value-id="{{catalog_id}}" x-value-disp="{{catalog_name}}"
+						x-name-id="catalog_id" x-name-disp="catalog_name" required>
+					</x-select>
+				</div>
+
+				<div class="col-3 mt-3">
+					<label class="form-label">Status</label>
+					<select id="status" class="form-select" name="status" required>
+						<option value="Draft" {% if status=='Draft' %}selected{% endif %}>Draft</option>
+						<option value="Approved" {% if status=='Approved' %}selected{% endif %}>Approved</option>
+					</select>
+				</div>
+
+				<div class="col-3 mt-3">
+					<label class="form-label">Year</label>
+					<x-select id='book_year' class="form-select"
+						x-value-id="{{year_id}}" x-value-disp="{{year_name}}"
+						x-name-id="year_id" x-name-disp="year_name" required>
+						<option value="">Select Year</option>
+						<option value="2025">2025-26</option>
+						<option value="2026">2026-27</option>
+						<option value="2027">2027-28</option>
+					</x-select>
+				</div>
+
+				<div class="col-6 mt-3">
+					<label class="form-label">Description</label>
+					<textarea class="form-control" id="desc" rows="5" name="desc" placeholder="Description" required>{{desc}}</textarea>
+				</div>
+
+				<div class="col-6 mt-3">
+					<div class="row">
+						<div class="col-12">
+							<label class="form-label">Book URL</label>
+							<div class="input-group">
+								<input type="file" id="fileUpload" accept="image/*" style="display:none;">
+								<input type="text" class="form-control" id="imageUrl" value="{{imgurl}}" placeholder="Document URL" name="imgurl">
+								<span class="input-group-text chkY" data-group="d" title="Valid URL"><i class="bi bi-check-circle"></i></span>
+								<span class="input-group-text chkN" data-group="d" title="Invalid URL"><i class="bi bi-x-circle"></i></span>
+								<div class="btn btn-outline-secondary btnUpload" data-group="d" title="Upload"><i class="bi bi-cloud-upload"></i></div>
+								<div class="btn btn-outline-secondary btnDelete" data-group="d" title="Remove"><i class="bi bi-trash"></i></div>
+							</div>
+						</div>
+
+						<div class="col-6 mt-2 pb-4"> 
+							<label class="form-label">Preview</label> 
+							<div id="previewContainer"> 
+								<img id="previewImage" src="{{imgurl | default('')}}" alt="Image preview" style="max-width:50%;display:{{ imgurl | default('none') }}" onerror="this.style.display='none'"> 
+							</div> 
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+  <!-- Embedded CSS -->
+<style>
+  .custom-text-box {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 6px;
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .highlighted {
+    background-color: yellow;
+    font-weight: bold;
+  }
+
+  #actionArea {
+    margin-top: 2rem;
+    margin-bottom: 4rem; 
+    text-align: center;
+  }
+
+  .action-buttons {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  #score {
+    font-size: 1.1rem;
+    color: green;
+    margin-bottom: 1rem;
+  }
+
+  #spokenText {
+    margin-top: 1rem;
+    font-style: italic;
+    color: #333;
+  }
+
+  #text {
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+</style>
+
+	<div class="card-header" style="height:45px">
+		<h5 id="hdr" class="float-start ps-2">Chapter Detail</h5>
+		<button type="button" id="btnClose" class="btn btn-primary btn-sm float-end ms-2">Close</button>
+
+		<button type="button" onclick="_cp.on.Speak('');return false;" class="btn btn-success btn-sm float-end ms-2">Speak</button>
+		<button type="button" onclick="_cp.on.Read('');return false;"class="btn btn-info btn-sm float-end ms-2">Read</button>
+		<button type="button" onclick="_cp.on.go('vid');return false;" class="btn btn-warning btn-sm float-end ms-2">Video</button>
+		<button type="button" onclick="_cp.on.go('doc');return false;" class="btn btn-secondary btn-sm float-end ms-2">Book</button>
+		<!-- <button type="button" id="pdf" class="btn btn-secondary btn-sm float-end ms-2">Book</button> -->
+
+		<button type="button" onclick="_cp.on.go('home');return false;" class="btn btn-dark btn-sm float-end ms-2">Home</button>
+	</div>
+
+  <div class="row p-3">
+	  <div class="col-md-6">
+		<div class="action-buttons">
+            <select id="languageSelect" class="form-select form-select-sm float-start" style="width:200px" onchange="_cp.on.updateVoiceOptions()">
+              <option value="" selected disabled>Select Language</option>
+              <option value="en-US">American English</option>
+              <option value="en-IN">Indian English</option>
+              <option value="kn-IN">Kannada</option>
+            </select>
+			
+            <select id="voiceSelect" class="form-select form-select-sm float-start mx-3" style="width:200px">
+              <option value="" selected disabled>Select Voice</option>
+            </select>
+			
+			<button class="btn btn-sm btn-primary me-2" id="listen">Listen</button>
+			<button class="btn btn-sm btn-secondary me-2" id="pause">Pause</button>		
+		</div>
+
+		<label class="section-title1">Lesson Text</label>
+		<div class="custom-text-box" id="textBlock">
+		  <div id="lesson_text"></div>
+		</div>
+
+	  </div>
+
+	  <div class="col-md-6">
+			<!-- Button Group -->
+			<div class="action-buttons">
+			  <button class="btn btn-primary btn-sm me-2" id="read">Read</button>
+			  <button class="btn btn-secondary btn-sm me-2" id="speak">Speak</button>
+			  <button class="btn btn-success btn-sm me-2" id="checkGrammar">Submit</button>          
+			  <!-- <button class="btn btn-warning text-dark" id="newQuestion">New Question</button> -->
+			  <button class="btn btn-warning text-dark btn-sm" id="newQuestion">Next</button> <!-- ➡ -->
+
+			</div>
+
+			<label class="section-title1">Answer the following question : </label>
+			<!-- Bot Question -->
+			<p id="botQuestion" class="fs-5">Give a brief summary of the chapter.</p>
+			
+			<!-- Answer Input -->
+			<textarea id="userAnswer" class="form-control mb-3" rows="4" placeholder="Type or speak your answer here..."></textarea>
+
+
+			<!-- Result Section -->
+			<div id="resultContainer" class="d-none">
+			  <h6 class="text-success">Feedback:</h6>
+			  <div id="feedbackText" class="p-3 bg-light border rounded mb-2"></div>
+			  <div class="fw-bold" style="display:none">Rating: <span id="ratingScore">--</span>/10</div>
+			</div>
+	  </div>
+  </div>
+
+
+</div>
+{% endblock %}

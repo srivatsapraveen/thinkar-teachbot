@@ -1,0 +1,74 @@
+{
+  "localhost": {
+    "debug": true,
+    "res": "001",
+    "org": "001",
+    "app": "app00",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "/neev/web": {
+        "title": "Thinkar Neev",
+        "page": "login",
+        "circle": "any"
+      },
+      "/neev/mob": {
+        "title": "Thinkar Neev",
+        "page": "login",
+        "circle": "any"
+      },
+      "/circles/gj": {
+        "title": "Thinkar Gujarat",
+        "page": "login",
+        "circle": "gj"
+      },
+      "/circles/ap": {
+        "title": "Thinkar Andhra",
+        "page": "login",
+        "circle": "ap"
+      },
+      "/circles/kn": {
+        "title": "Thinkar Karnataka",
+        "page": "login",
+        "circle": "kn"
+      },
+      "default": {
+        "title": "Thinkar Foundation",
+        "page": "login",
+        "circle": "any"
+      }
+    }
+  },
+  "teachbotv2.thinkar.org": {
+    "debug": false,
+    "res": "002",
+    "org": "002",
+    "app": "app04",
+    "account_name": "sandboxdrivev3",
+    "favicon": "favicon.ico",
+    "path": {
+      "/circles/gj": {
+        "title": "TeachBot Gujarat",
+        "page": "login",
+        "circle": "gj"
+      },
+      "/circles/ap": {
+        "title": "TeachBot Andhra",
+        "page": "login",
+        "circle": "ap"
+      },
+      "/circles/kn": {
+        "title": "TeachBot Karnataka",
+        "page": "login",
+        "circle": "kn"
+      },
+      "default": {
+        "title": "TeachBot",
+        "page": "login",
+        "circle": "any"
+      }
+    }
+  },
+  "teachbot.osaat.org": "@teachbotv2.thinkar.org",
+  "teachbotv2.osaat.org": "@teachbotv2.thinkar.org"
+}

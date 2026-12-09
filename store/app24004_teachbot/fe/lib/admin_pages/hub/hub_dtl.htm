@@ -1,0 +1,59 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  <div class="card-header" style="height:45px">
+	<h5 class="float-start">Hub Detail</h5>
+	
+	<button type="button" class="btn btn-primary btn-sm float-end ms-2" id='btnCancel'>Close</button>		
+	<button id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>		
+
+  </div>
+
+  <div class="card-body">
+	<form method="post" id="form_hub">
+	
+	  <div class='row'>
+		
+		<div class="col-3">
+		   <label class="form-label">Partner Name</label>
+			<x-select id='partner' class="form-select" 
+				x-value-id="{{partner_id}}" x-value-disp="{{partner_name}}" 
+				x-name-id="partner_id" x-name-disp="partner_name" required>
+		   </x-select>
+		</div>
+		
+		<div class="col-3">
+		<label class="form-label">Program Name</label>
+		<x-select id='program' class="form-select" 
+			x-value-id="{{program_id}}" x-value-disp="{{program_name}}" 
+			x-name-id="program_id" x-name-disp="program_name" required>
+		    <option value="">Select a Program...</option>
+			<option value="app01">PROG001</option>
+			<option value="app02">PROG002</option>
+			<option value="app03">PROG003</option>
+			<option value="app04">PROG004</option>
+			<option value="app05">PROG005</option>
+			<option value="app06">PROG006</option>
+			<option value="app07">PROG007</option>
+			<option value="app08">PROG008</option>
+			<option value="app09">PROG009</option>
+			<option value="app10">PROG010</option>
+			<option value="app11">PROG011</option>
+			<option value="app99">UXDemo99</option>
+		</x-select>
+		</div>
+		
+		<div class="col-3">
+		  <label for="exampleFormControlInput1" class="form-label">Hub Name</label>
+		  <input type="text" class="form-control" id="exampleFormControlInput1" value="{{hub_name}}" placeholder="Hub Name" name="hub_name" required>
+		</div>
+		
+	  </div>
+    </form>
+
+  </div>
+  
+</div>
+{% endblock %}
+

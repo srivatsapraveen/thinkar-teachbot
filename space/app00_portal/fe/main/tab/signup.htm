@@ -1,0 +1,66 @@
+{% extends "fe/app/00/main/base/base_tab.htm" %}
+{% block main %}
+<div id='x-main' class="container-full mt-5 p-3">
+<div class="container-md">
+
+<div id='x-contest' class="container-float">
+    <div class="row">
+        <div class="col-3">
+	       <h3 class="float-start">Sign up</h3>
+        </div>
+    </div>
+</div>
+
+<div id='x-challenge' class="container-float">
+<form method="post" id="signup_form">
+
+	<div class="row">
+		<input type="hidden" class="form-control" id="txt_org_id" value="{{ses.app.reg.org_id}}" placeholder="" name="org_id">
+		
+		<input type="hidden" class="form-control" id="txt_org_name" value="{{ses.app.reg.org_name}}" placeholder="" name="org_name">
+		
+		<input type="hidden" class="form-control" id="txt_org_type_id" value="{{ses.app.reg.org_type_id}}" placeholder="" name="org_type_id">
+		
+		<input type="hidden" class="form-control" id="txt_org_type_name" value="{{ses.app.reg.org_type_name}}" placeholder="" name="org_type_name">
+		
+		<input type="hidden" class="form-control" id="txt_org_partner_id" value="{{ses.app.reg.org_partner_id}}" placeholder="" name="org_partner_id">
+		
+		<input type="hidden" class="form-control" id="txt_org_partner_name" value="{{ses.app.reg.org_partner_name}}" placeholder="" name="org_partner_name">
+		
+		<input type="hidden" class="form-control" id="role_id" value="MEMBER" name="role_id">
+		<input type="hidden" class="form-control" id="role_name" value="Member" name="role_name">
+				<input type="hidden" class="form-control" id="app_role_id" value="PATIENT" name="app_role_id">
+				<input type="hidden" class="form-control" id="app_role_name" value="Patient" name="app_role_name">
+				
+		
+		<div class="col-3">		
+		  <label for="exampleFormControlInput1">User Name</label>
+		  <input type="text" class="form-control" id="username" value="{{display_name}}" placeholder="Enter Name" name="display_name">
+		</div>		
+				
+		<div class="col-3">
+			<label for="exampleFormControlInput1">E-mail</label>
+			<input type="text" id="email" class="form-control" value="{{email}}" placeholder="Enter email" name="email">			
+		</div>		
+				
+		<div class="col-3">
+			<label for="exampleFormControlInput1">Phone Number</label>
+			<input type="text" id="Phone" class="form-control" value="{{phone}}" placeholder="Enter Phone Number" name="phone">
+		</div>			
+			
+		<div class="col-3">
+		  <label for="exampleFormControlInput1">Password</label>
+		  <input type="password" class="form-control" id="pwd" value="{{pwd}}" placeholder="Enter Password" name="pwd">
+		</div>
+		
+		<div class="mt-4 mx-auto">
+		    <button type="button" class="btn btn-primary float-end mx-2" id="signup">Sign up</button>
+		</div>
+
+	</div>
+
+</form>
+</div>
+
+
+{% endblock %}

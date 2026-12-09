@@ -1,0 +1,70 @@
+{% if ses.app.member.role_id in ['MEMBER'] %}
+{% extends "fe/app/24004/main/base/staff_base.htm" %}
+{% else %}
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+{% endif %}
+
+{% block body %}
+
+<div id='x-main' class="container-full mt-5 p-3">
+
+<div class="row">
+<h5 class="float-start mx-2">Engagement Detailed Report</h5>
+
+<div class="col-12">
+
+	<!-- DATE FILTERS -->
+	<div class="float-start mx-2">
+		<input type="date" id="st_date" class="form-control form-input me-4" value="2026-01-01">
+	</div>
+
+	<div class="float-start mx-2">
+		<input type="date" id="en_date" class="form-control form-input me-2" value="2030-01-01">
+	</div>
+
+	<!-- STAFF FILTERS -->
+	{% if ses.user.role_id in ['STAFF'] %}
+
+		{% if not ses.app.staff.circle_id %}
+		<div class="float-start mx-2">
+			<x-filter id='filter_circle' class="form-select form-select me-4"></x-filter>
+		</div>
+		{% endif %}
+
+		{% if not ses.app.staff.district_id %}
+		<div class="float-start mx-2">
+			<x-filter id="filter_district" class="form-select form-select me-4"></x-filter>
+		</div>
+		{% endif %}
+
+		{% if not ses.app.staff.hub_id %}
+		<div class="float-start mx-2">
+			<x-filter id="filter_hub" class="form-select form-select me-4"></x-filter>
+		</div>
+		{% endif %}
+
+		<div class="float-start mx-2">
+			<x-filter id="filter_school" class="form-select form-select me-4"></x-filter>
+		</div>
+
+	{% endif %}
+
+	<!-- RUN BUTTON -->
+	<div class="btn btn-primary float-start ms-2 my-0" onclick="_cp.on.showReport();">
+		Run
+	</div>
+	<!-- EXPORT BUTTON -->
+	<!-- <div class="btn btn-success float-start ms-2 my-0" onclick="_cp.on.exportCSV();"> -->
+		<!-- Export CSV -->
+	<!-- </div> -->
+</div>
+
+
+<!-- RESULT SECTION -->
+<div id="x-activities" class="py-0 ps-4 px-1 mt-3" style="width:99.4%">
+</div>
+
+</div>
+</div>
+
+{% endblock %}

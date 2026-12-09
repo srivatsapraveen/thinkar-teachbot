@@ -1,0 +1,32 @@
+{
+    "NewVersion": "ಹೊಸ ಆವೃತ್ತಿ",
+    "Catalog": "ಪಟ್ಟಿ",
+    "TeachBot": "ಶಿಕ್ಷಕಬಾಟ್",
+    "Reports": "ವರದಿಗಳು",
+    "Summary": "ಸಾರಾಂಶ",
+    "Details": "ವಿವರವಾದ",
+    "Logout": "ಲಾಗ್‌ಔಟ್",
+    "BookCatalog": "ಪುಸ್ತಕ ಕ್ಯಾಟಲಾಗ್",
+    "BookChapters": "ಪುಸ್ತಕ ಅಧ್ಯಾಯಗಳು",
+    "ChapterDetail": "ಅಧ್ಯಾಯ ವಿವರ",
+    "Open": "ತೆರೆಯಿರಿ",
+    "View": "ನೋಟ",
+    "Home": "ಮುಖಪುಟ",
+    "Book": "ಪುಸ್ತಕ",
+    "Video": "ವೀಡಿಯೋ",
+    "Ask": "ಕೇಳು",
+    "Quiz": "ಪ್ರಶ್ನೋತ್ತರ",
+    "Close": "ಮುಚ್ಚು",
+    "Chaptersummary": "ಅಧ್ಯಾಯ ಸಾರಾಂಶ",
+    "Topicsinclude": "ವಿಷಯಗಳು ಒಳಗೊಂಡಿವೆ",
+	"chapter_detail_w": "ಅಧ್ಯಾಯ ವಿವರ (w)",
+	"chapter_detail_m": "ಅಧ್ಯಾಯ ವಿವರ (m),"
+	"Detailed Report" : "ವಿವರವಾದ ವರದಿ",
+	"Run" : "ನಡೆಸಿರಿ",
+	"SummaryReport" : "ಸಾರಾಂಶ ವರದಿ",
+	"By" : "ಮೂಲಕ",
+	"Count" : "ಎಣಿಕೆ"
+
+
+
+}

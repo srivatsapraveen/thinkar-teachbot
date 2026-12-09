@@ -1,0 +1,37 @@
+{% block header %}
+<div id='x-header'>
+	<nav class="navbar navbar-expand navbar-dark fixed-top bg-dark p-1">
+    <div class="nav-header">
+        <img class="p-1" style="height: 40px;" src="/fe/rubix/lib/data/tens/{{ses.ten.org}}/logo.png"></img>			        
+		<span class="d-md-inline text-white" id="net_name">{{ses.ten.title}}</span>
+        <!--<a class="navbar-toggler-icon sidebar-toggle d-md-none" href="#" id="showsidebar" data-toggle="sidebar" aria-label="Hide Sidebar"></a>-->
+    </div>
+	<div class="collapse navbar-collapse" id="x-navbar">
+	  <ul class="navbar-nav ms-auto pe-3">		  
+		<li class="nav-item dropdown">
+			<a class="nav-link dropdown-toggle text-white" href="#" id="dropdown03" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-gear"></i></a>
+			<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown03">
+			  <li><a class="dropdown-item x-go" data-nav='tab.register' tkey="register">Register</a></li>
+			  <li><a class="dropdown-item x-go" data-nav='tab.site' tkey="sign_in">Sign In</a></li>
+			  <li><a class="dropdown-item x-go" data-nav='tab.signup'  tkey="sign_up">Sign up</a></li>
+			</ul>
+		</li>
+	  </ul>
+	</div>	  
+	</nav>
+</div>
+{% endblock %}
+
+{% block main %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-dark p-1" style="height:30px">
+  <div class="container-fluid1">
+	<p class="text-light mt-3">&copy; Powered by <a href="https://thinkar.org" class="text-light" tkey="thinkar_foundation">Thinkar Foundation ({{ses.ver}})</a></p>
+  </div>
+</footer>
+{% endblock %}
+
+

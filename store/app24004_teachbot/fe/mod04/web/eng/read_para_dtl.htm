@@ -1,0 +1,102 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+
+  <!-- Embedded CSS -->
+<style>
+  .custom-text-box {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 6px;
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .highlighted {
+    background-color: yellow;
+    font-weight: bold;
+  }
+
+  #actionArea {
+    margin-top: 2rem;
+    margin-bottom: 4rem; 
+    text-align: center;
+  }
+
+  .action-buttons {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  #score {
+    font-size: 1.1rem;
+    color: green;
+    margin-bottom: 1rem;
+  }
+
+  #spokenText {
+    margin-top: 1rem;
+    font-style: italic;
+    color: #333;
+  }
+
+  #text {
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+</style>
+
+	<div class="card-header" style="height:45px">
+		<h5 id="hdr" class="float-start ps-2"  tkey="Chapter Detail">Chapter Detail</h5>
+		<button type="button" id="btnClose" class="btn btn-primary btn-sm float-end ms-2" tkey="Close">Close</button>
+
+		<button type="button" id="btnSpeak" class="btn btn-success btn-sm float-end ms-2" tkey="Speak">Speak</button>
+		<button type="button" id="btnRead" class="btn btn-info btn-sm float-end ms-2"  tkey="Read">Read</button>
+		<button type="button" onclick="_cp.on.go('vid');return false;" class="btn btn-warning btn-sm float-end ms-2"  tkey="Video">Video</button>
+		<button type="button" onclick="_cp.on.go('doc');return false;" class="btn btn-secondary btn-sm float-end ms-2"  tkey="Book">Book</button>
+		<!-- <button type="button" id="pdf" class="btn btn-secondary btn-sm float-end ms-2">Book</button> -->
+
+		<button type="button" onclick="_cp.on.go('home');return false;" class="btn btn-dark btn-sm float-end ms-2"  tkey="Home">Home</button>
+	</div>
+
+  <div class="row p-3">
+	  <div class="col-md-6">
+		<div class="action-buttons">
+            <select id="languageSelect" class="form-select form-select-sm float-start" style="width:200px" onchange="_cp.on.updateVoiceOptions()">
+              <option value="" selected disabled tkey="Select Language">Select Language</option>
+              <option value="en-US" tkey="American English">American English</option>
+              <option value="en-IN" tkey="Indian English">Indian English</option>
+              <option value="kn-IN" tkey="Kannada">Kannada</option>
+            </select>
+			
+            <select id="voiceSelect" class="form-select form-select-sm float-start mx-3" style="width:200px">
+              <option value="" selected disabled  tkey="Select Voice">Select Voice</option>
+            </select>
+			
+			<button class="btn btn-sm btn-primary me-2" id="listen"  tkey="Listen">Listen</button>
+			<button class="btn btn-sm btn-secondary me-2" id="pause"  tkey="Pause">Pause</button>		
+		</div>
+		<label class="section-title1"  tkey="Lesson Text">Lesson Text</label>
+		<div class="custom-text-box" id="textBlock">
+		  <div id="text"></div>
+		</div>
+	  </div>
+	  <div class="col-md-6">
+		<div class="action-buttons">
+			<button class="btn btn-sm btn-success me-2" id="readpara"  tkey="Read">Read</button>
+			<button class="btn btn-sm btn-warning text-dark" id="submit" tkey="Submit">>Submit</button>
+		</div>
+		<label class="section-title1" tkey="Your Spoken Text">Your Spoken Text</label>
+		<div class="custom-text-box" id="spokenBlock">
+		  <p id="spokenText"></p>
+		</div>
+		<div id="score" class="text-primary mt-4"></div>
+	  </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% block header %}
+<header id="x-header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="/fe/index.html" class="logo d-flex align-items-center">
+        <img src="/fe/rubix/lib/data/tens/{{ses.ten.org}}/logo.png" alt="">
+        <span>{{ses.ten.title}}</span>
+      </a>
+    </div><!-- End Logo -->
+	
+    <nav class="header-nav ms-auto">
+		<a class="nav-link nav-profile d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+			<span class="d-md-block dropdown-toggle px-2"><i class="bi bi-translate"></i></span>
+		</a>
+
+		<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown03">
+		  <li><a class="dropdown-item x-go" href="#" onclick="_cp.set_lang('en');"><span class="fi fi-gb-eng"></span> <span tkey="english">English</span></a></li>
+		  <li><a class="dropdown-item x-go" href="#" onclick="_cp.set_lang('kn');"><span class="fi fi-fr"></span> <span tkey="kannada">Kannada</span></a></li>
+		  <li><a class="dropdown-item x-go" href="#" onclick="_cp.set_lang('mr');"><span class="fi fi-fr"></span> <span tkey="marathi">Marathi</span></a></li>
+		</ul>	
+	</nav>
+</header>
+{% endblock %}
+
+{% block main %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="footer fixed-bottom pt-1 px-3" style="height:37px;display:none">
+    <div class="credits float-start">
+      &copy; Powered by <a href="https://thinkar.org/neev/" target="_blank" tkey="thinkar_neev">Thinkar Neev</a>
+    </div>
+    <div class="credits float-end" style="display:none">
+      <!-- All the links in the footer should remain intact. -->
+      <!-- You can delete the links only if you purchased the pro version. -->
+      <!-- Licensing information: https://bootstrapmade.com/license/ -->
+      <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
+      Design by <a href="https://bootstrapmade.com/" target="_blank" tkey="bootstrapmade">BootstrapMade</a>
+    </div>
+</footer>
+{% endblock %}

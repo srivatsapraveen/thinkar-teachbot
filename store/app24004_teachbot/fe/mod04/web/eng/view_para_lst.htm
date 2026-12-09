@@ -1,0 +1,126 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+
+	<div class="card-header" style="height:45px">
+		<h5 id="hdr" class="float-start ps-2">Chapter Detail</h5>
+		<button type="button" id="btnClose" class="btn btn-primary btn-sm float-end ms-2">Close</button>
+
+		<button type="button" id="btnSpeak" class="btn btn-success btn-sm float-end ms-2">Speak</button>
+		<button type="button" id="btnRead" class="btn btn-info btn-sm float-end ms-2">Read</button>
+		<button type="button" onclick="_cp.on.go('vid');return false;" class="btn btn-warning btn-sm float-end ms-2">Video</button>
+		<button type="button" onclick="_cp.on.go('doc');return false;" class="btn btn-secondary btn-sm float-end ms-2">Book</button>
+		<!-- <button type="button" id="pdf" class="btn btn-secondary btn-sm float-end ms-2">Book</button> -->
+
+		<button type="button" onclick="_cp.on.go('home');return false;" class="btn btn-dark btn-sm float-end ms-2">Home</button>
+	</div>
+
+
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+		<div class="card shadow-sm rounded-4 border-0">
+		  <div class="card-body p-4">
+			
+			<!-- Bot Question -->
+			<p id="botQuestion" class="fs-5">Describe your favorite hobby in a few sentences.</p>
+			
+			<!-- Answer Input -->
+			<textarea id="userAnswer" class="form-control mb-3" rows="4" placeholder="Type or speak your answer here..."></textarea>
+
+			<!-- Button Group -->
+			<div class="d-flex flex-wrap gap-3 mb-4">
+			  <button class="btn btn-secondary" id="speak">Speak</button>
+			  <button class="btn btn-success" id="checkGrammar">Check Grammar</button>          
+			  <button class="btn btn-warning text-dark" id="newQuestion">New Question</button>
+			</div>
+
+			<!-- Result Section -->
+			<div id="resultContainer" class="d-none">
+			  <h6 class="text-success">Feedback:</h6>
+			  <div id="feedbackText" class="p-3 bg-light border rounded mb-2"></div>
+			  <div class="fw-bold">Rating: <span id="ratingScore">--</span>/10</div>
+			</div>
+		  </div>
+		</div>     
+
+      
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+<!-- {% extends "fe/app/24004/main/base/admin_base.htm" %} -->
+
+<!-- {% block body %} -->
+<!-- <div id='x-main' class="container-full mt-5 p-3"> -->
+  <!-- <div class="container-md"> -->
+    <!-- <div class="row"> -->
+      <!-- <div class="col-12 d-flex justify-content-between align-items-center p-2"> -->
+        <!-- <h3 class="ps-2 mb-0">Paragraphs</h3> -->
+        <!-- <a id="btnClose" class="btn btn-primary float-end mx-4"> -->
+         <!-- Close -->
+        <!-- </a> -->
+      <!-- </div> -->
+
+	  <!-- <div id="x-paragraphs" class="py-0 ps-4 px-1" style="width:99.4%"> -->
+      <!-- </div>  -->
+    <!-- </div> -->
+  <!-- </div> -->
+<!-- </div> -->
+<!-- {% endblock %} -->
+
+
+{% extends "fe/app/24004/main/base/new_base.htm" %}
+
+{% block body %}
+<div id="x-main" class="container-full mt-5 p-3">
+  <div class="container-md">
+    
+    <!-- Header Row -->
+    <div class="row mb-4">
+      <div class="col-12 p-2 d-flex justify-content-between align-items-center">
+        <h3 class="ps-2 fw-bold">English Speaking Practice (Class 6 to 10)</h3>
+        <a id="btnClose" class="btn btn-primary float-end mx-4">
+         Close
+        </a>
+      </div>
+    </div>
+
+    <!-- Grammar Bot Card -->
+    <div class="card shadow-sm rounded-4 border-0">
+      <div class="card-body p-4">
+        
+        <!-- Bot Question -->
+        <p id="botQuestion" class="fs-5">Describe your favorite hobby in a few sentences.</p>
+        
+        <!-- Answer Input -->
+        <textarea id="userAnswer" class="form-control mb-3" rows="4" placeholder="Type or speak your answer here..."></textarea>
+
+        <!-- Button Group -->
+        <div class="d-flex flex-wrap gap-3 mb-4">
+		  <button class="btn btn-secondary" id="speak">Speak</button>
+          <button class="btn btn-success" id="checkGrammar">Check Grammar</button>          
+          <button class="btn btn-warning text-dark" id="newQuestion">New Question</button>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultContainer" class="d-none">
+          <h6 class="text-success">Feedback:</h6>
+          <div id="feedbackText" class="p-3 bg-light border rounded mb-2"></div>
+          <div class="fw-bold">Rating: <span id="ratingScore">--</span>/10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

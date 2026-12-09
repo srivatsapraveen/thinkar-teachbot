@@ -1,0 +1,55 @@
+{% extends "fe/app/00/main/base/base_mob.htm" %}
+
+{% block main %}
+<div class="container-fluid">
+<div class="row">
+<div class="col-lg-4 col-md-6">
+
+  <div class="card">
+
+	<div class="card-body">
+
+	  <div class="pt-2 pb-2">
+		<h5 class="card-title pb-0 fs-4" tkey="mlogin">Mobile Login</h5>
+	  </div>
+
+	  <div class="row g-3 needs-validation" novalidate>
+
+		<div class="col-12">
+		  <div class="input-group has-validation">
+			<input type="text" name="userid" class="form-control" id="yourUsername" placeholder="Email or Phone Number" required>
+			<div class="invalid-feedback" tkey="pl_enter_email">Please enter your email or phone number.</div>
+		  </div>
+		</div>
+
+		<div class="col-12">
+		  <input type="password" name="pwd" class="form-control" id="yourPassword" placeholder="Password" required>
+		  <div class="invalid-feedback" tkey="please_pwd_enter_pwd">Please enter your password!</div>
+		</div>
+
+		<div class="col-12">
+		  <button id="btnLogin" class="btn btn-primary w-100" type="submit" tkey="login">Login</button>
+		</div>
+	  </div>
+	  <!-- <div class="card login-card m-4"> -->
+          <!-- <div class="card-body text-center"> -->
+            <!-- <button id="btnInstall" class="btn btn-success">Install PWA</button> -->
+          <!-- </div> -->
+      <!-- </div> -->
+	  
+	</div>
+  </div>
+
+  <div class="card login-card text-dark" style="display:none">
+	<div class="card-body py-2">
+		<button class="btn btn-sm btn-block btn-secondary mb-1 w-100" type="submit"><i class="bi bi-google me-2"></i>  <span tkey="s_with_google">Sign in with Google</span></button>
+		<button class="btn btn-sm btn-block btn-secondary w-100" type="submit"><i class="bi bi-microsoft me-2"></i> <span tkey="s_with_microsoft">Sign in with Microsoft</span></button>		  
+	</div>
+  </div>	  
+
+<button class="btn btn-sm btn-block btn-success w-100 fixed-bottom " id="btnInstall" type="submit"><i class="bi bi-google me-2"></i><span tkey="install_app">Install App</span></button>
+
+</div>
+</div>
+</div>
+{% endblock %}

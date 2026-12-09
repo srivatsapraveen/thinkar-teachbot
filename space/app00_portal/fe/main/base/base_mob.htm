@@ -1,0 +1,38 @@
+{% block header %}
+<header id='x-header' class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between pt-2 p-0">
+      <a href="/fe/index.html" class="logo d-flex align-items-center">
+        <img src="/fe/rubix/lib/data/tens/{{ses.ten.org}}/logo.png" alt="">
+        <span class="d-md-inline">{{ses.ten.title}}</span>
+      </a>
+    </div><!-- End Logo -->
+
+
+	<nav class="header-nav ms-auto">
+      <ul class="float-end pe-5">
+		<li class="nav-item">
+		  <a class="nav-link nav-profile bg-white pe-0" href="#">			
+			<span class="pe-2" data-nav="mob.login"><i class="bi bi-door-open"></i></span>
+			<span class="pe-2" data-nav="web.speech"><i class="bi bi-megaphone-fill"></i></span>
+		  </a>
+		</li>
+      </ul>
+	</nav>
+	
+	
+</header>
+{% endblock %}
+
+{% block main %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-dark p-1" style="height:30px">
+  <div class="container-fluid1">
+	<p class="text-light mt-3">&copy; Powered by <a href="https://thinkar.org" class="text-light">Thinkar Neev ({{ses.ver}})</a></p>
+  </div>
+</footer>
+{% endblock %}
+
+

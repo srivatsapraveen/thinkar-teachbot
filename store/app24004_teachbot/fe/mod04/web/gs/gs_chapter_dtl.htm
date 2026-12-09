@@ -1,0 +1,101 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+{% block body %}
+
+<div id='x-main' class="container-full" style="margin-top:40px">
+	<div class="card-header" style="height:45px">
+		<h5 id="hdr" class="float-start ps-2" tkey="chapter_dtl">Chapter Detail</h5>
+		<button type="button" id="btnClose" class="btn btn-primary btn-sm float-end ms-2">Close</button>
+
+		<!-- <button type="button" onclick="_cp.on.showQnA();return false;" class="btn btn-success btn-sm float-end ms-2">Quiz</button> -->
+		<button type="button" onclick="_cp.on.show_userbot();return false;" class="btn btn-info btn-sm float-end ms-2"> <span tkey="ask">Ask</span></button>
+		<button type="button" onclick="_cp.on.showvid();return false;" class="btn btn-warning btn-sm float-end ms-2"> <span tkey="video">Video</span></button>
+		<button type="button" onclick="_cp.on.showdoc();return false;" class="btn btn-secondary btn-sm float-end ms-2"> <span tkey="book">Book</span></button>
+		<button type="button" onclick="_cp.on.go('home');return false;" class="btn btn-dark btn-sm float-end ms-2"> <span tkey="home">Home</span></button>
+	</div>
+
+
+    <div>
+      <input type="hidden" id="id_cls" value="{{ses.curr.app04_active_class}}">
+      <input type="hidden" id="id_clstitle" value="{{ses.curr.app04_active_classname}}">
+
+      <input type="hidden" id="id_grd" value="{{grade_id}}">
+      <input type="hidden" id="id_grdtitle" value="{{grade_name}}">
+      <input type="hidden" id="id_sub" value="{{subject_id}}">
+      <input type="hidden" id="id_subtitle" value="{{subject_name}}">
+      <input type="hidden" id="id" value="{{_id}}">
+      <input type="hidden" id="id_title" value="{{title}}">
+
+      <input type="hidden" id="id_descurl" value="{{desc}}">
+      <input type="hidden" id="id_docurl" value="{{docurl}}">
+      <input type="hidden" id="id_vidurl" value="{{vidurl}}">
+      <input type="hidden" id="id_bot_prompt" value="{{prompt}}">  
+    
+    </div>
+
+	<h5 class="ps-4 pt-2">{{grade_name}} > {{subject_name}} > {{title}}</h5>
+
+    <div id="home1" style="display:none">        
+        <div class="page-body mx-3">
+              <div class="row">
+                <div class="col-8 p-3">
+					<div class="card p-3">				
+						<p class="mt-2"> <span tkey="chapter_summary">Chapter Summary:</span></p>
+						<p class="mt-2">{{desc}}</p>
+					</div>
+					<div class="card p-3" style="display:none">				
+						<p class="mt-2"> <span tkey="topics_include">Topics include:</span></p>
+						<p class="mt-2">{{prompt}}</p>                                        
+					</div>					
+                </div>
+              </div>                          
+        </div>      
+      </div>
+
+	  <div class="page-wrapper" id="home">
+        <!-- Page body -->
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="card">
+              <div class="row g-0">
+                <div class="col d-flex flex-column">
+                  <div class="card-body">
+					  <div class="row">
+						<div class="col-12 p-3">
+							<div class="card p-3">				
+								<p class="mt-2"> <span tkey="chapter_summary">Chapter Summary:</span></p>
+								<p class="mt-2">{{desc}}</p>
+							</div>
+							<div class="card p-3 mt-4">				
+								<p class="mt-2"> <span tkey="topics_include">Topics include:</span></p>
+								<p class="mt-2">{{prompt}}</p>                                        
+							</div>					
+						</div>
+					  </div>                          
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>	  
+      </div>	  
+      
+	  <div class="page-wrapper" id="view">
+        <!-- Page body -->
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="card">
+              <div class="row g-0">
+                <div class="col d-flex flex-column">
+                  <div class="card-body">
+					<div id="content_view_id"> 
+
+					</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>	  
+      </div>	  
+</div>    
+{% endblock %}

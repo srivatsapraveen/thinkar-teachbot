@@ -1,0 +1,95 @@
+<!-- Add this style at the top -->
+<style>
+  .main-content {
+    margin-left: 230px; /* Width of your sidebar */
+    transition: margin-left 0.3s;
+  }
+
+  body.sidebar-collapsed .main-content {
+    margin-left: -50px; /* For collapsed sidebar */
+  }
+</style>
+
+<!-- Wrap content with .main-content for sidebar spacing -->
+<div class="main-content">
+  <div id="x-main" class="container-full mt-4">
+    <div class="card shadow-sm rounded-3">
+
+      <div class="card-header d-flex justify-content-between align-items-center" style="height: 55px;">
+        <h5 class="mb-0 ps-2">Organization Detail</h5>
+        <div>
+          <button type="button" class="btn btn-primary btn-sm me-2" id="btnCancel">Close</button>
+          <button id="btnSave" class="btn btn-success btn-sm">Save</button>
+        </div>
+      </div>
+
+      <div class="card-body p-4">
+        <form method="post" id="form_org">
+          <div class="row g-4">
+
+            <div>
+              <input type="hidden" class="form-control shadow-sm rounded-2" id="org_partner_id" name="org_partner_id">
+              <input type="hidden" class="form-control shadow-sm rounded-2" id="org_partner_name" name="org_partner_name">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Organization Type</label>
+              <x-select id="otype" class="form-select shadow-sm rounded-2"
+                        x-value-id="{{org_type_id}}" x-value-disp="{{org_type_name}}"
+                        x-name-id="org_type_id" x-name-disp="org_type_name">
+				<option value="INST">Institute</option>
+				<option value="COMP">Company</option>
+				<option value="SCHOOL">School</option>
+				<option value="NPO">Non Profit Org</option>
+				<option value="CSN">Center for Special Needs</option>
+
+                <!--
+				<option value="school">School</option>
+                <option value="institute">Institute</option>
+                <option value="med_center">Medical Center</option>
+                <option value="ngo">NGO</option>
+                <option value="Others">Others</option>
+				-->
+              </x-select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="org_name" class="form-label">Name</label>
+              <input type="text" class="form-control shadow-sm rounded-2" id="org_name" value="{{org_name}}" placeholder="Inst Name" name="org_name" required>
+            </div>
+
+            <div class="col-md-4">
+              <label for="uniquecode" class="form-label">Code</label>
+              <input type="text" class="form-control shadow-sm rounded-2" id="org_code" value="{{org_code}}" placeholder="Inst Code" name="org_code" required>
+            </div>
+
+			<div class="col-md-4">
+                <label class="form-label">Circle</label>
+                <x-select id="circle_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{org_circle_id}}" x-value-disp="{{org_circle_name}}"
+                          x-name-id="org_circle_id" x-name-disp="org_circle_name">						  
+                </x-select>
+            </div>
+			
+			<div class="col-md-4">
+                <label class="form-label">District</label>
+                <x-select id="dist_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{org_district_id}}" x-value-disp="{{org_district_name}}"
+                          x-name-id="org_district_id" x-name-disp="org_district_name">
+                </x-select>
+              </div>
+
+			<div class="col-md-4">
+                <label class="form-label">Partner</label>
+                <x-select id="part_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{org_partner_id}}" x-value-disp="{{org_partner_name}}"
+                          x-name-id="org_partner_id" x-name-disp="org_partner_name">
+                </x-select>
+              </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

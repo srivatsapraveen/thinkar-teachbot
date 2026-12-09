@@ -1,0 +1,35 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+	<div class="card-header" style="height:45px">
+		<h5 class="float-start ps-2">Grade Detail</h5>
+		<button type="button" class="btn btn-primary btn-sm float-end ms-2" id='btnCancel'>Close</button>		
+		{% if not ses.app.staff.circle_id %}
+			<button id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>
+		{% endif %}		
+	</div>
+
+	<div class="card-body">
+		<form method="post" id="form_grade">
+			<div class='row'>
+			
+				<div class="col-3">
+					<input type="hidden" class="form-control" id="exampleFormControlInput1" value="{{ses.user.ngo_id}}" placeholder="" name="ngo_id">
+					<input type="hidden" class="form-control" id="exampleFormControlInput1" value="{{ses.user.org_id}}" placeholder="" name="org_id">
+					<label class="form-label">Title</label>
+					<input type="text" class="form-control" id="exampleFormControlInput1" value="{{title}}" placeholder="Title" name="title" required>
+				</div>
+			
+				<div class="col-3">
+					<label class="form-label">Description</label>
+					<input type="text" class="form-control" id="exampleFormControlInput1" value="{{desc}}" placeholder="Description" name="desc" required>
+				</div>
+				
+			</div>
+		</form>
+	</div> 
+</div>
+{% endblock %}
+

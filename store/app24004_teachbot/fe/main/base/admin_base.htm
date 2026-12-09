@@ -1,0 +1,101 @@
+{% block topheader %}
+<div id="x-header">
+  <nav class="navbar navbar-expand navbar-dark fixed-top bg-success p-1" style="height: 42px;">
+    <div class="container-fluid">
+      <div class="navbar-brand d-flex align-items-center">
+        <img class="p-1" style="height: 40px;" src="/fe/rubix/lib/data/tens/{{ses.ten.org}}/logo.png" alt="Logo">
+        <span class="d-md-inline text-white ms-2" id="net_name">{{ses.ten.title}}</span>
+      </div>
+
+      <ul class="navbar-nav ms-auto">
+			{% if ses.app.staff.app_role_id == 'MGR'%}
+			<!-- This is visible to ONLY managers -->
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown" role="button">
+					<span class="nav-link-title" tkey="Centers">Centers</span>
+				</a>
+				<div class="dropdown-menu dropdown-menu-end">
+					{# DO NOT show Circles when circle_id exists #}
+					{% if not ses.app.staff.circle_id %}
+						<a class="dropdown-item" data-nav="store.circle_lst" tkey="Circles">Circles</a>
+					{% endif %}
+					{% if not ses.app.staff.hub_id %}
+						<a class="dropdown-item" data-nav="store.hub_lst" tkey="Hubs">Hubs</a>
+					{% endif %}
+					<a class="dropdown-item" data-nav="store.school_lst" tkey="Schools">Schools</a>
+					<div class="dropdown-divider"></div>
+					<a class="dropdown-item" data-nav="store.user_lst" tkey="users">Users</a>
+				</div>
+			</li>
+			{% endif %}
+			{% if ses.app.staff.app_role_id !== 'EDU'%}
+			<!-- This is visible to all STAFF - Managers and Publishers -->
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown" role="button">
+					<span class="nav-link-title" tkey="Content">Content</span>
+				</a>
+				<div class="dropdown-menu dropdown-menu-end">
+					<a class="dropdown-item" data-nav="store.library_lst" tkey="Catalogs">Catalogs</a>
+					<a class="dropdown-item" data-nav="store.book_lst" tkey="Books">Books</a>
+					<div class="dropdown-divider"></div>
+					<a class="dropdown-item" data-nav="store.subject_lst">Subjects</a>
+					<a class="dropdown-item" data-nav="store.grade_lst">Grades</a>
+
+
+				</div>
+			</li>
+
+			<li class="nav-item dropdown">
+			  <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+				<span class="nav-link-title" tkey="Reports">Reports</span>
+			  </a>
+			  <div class="dropdown-menu dropdown-menu-end">
+				<a class="dropdown-item" data-nav="store.smry_report" tkey="Summary">Engagement Summary</a>
+				<a class="dropdown-item" data-nav="store.dtl_report" tkey="Details">Engagement Details</a>
+				<div class="dropdown-divider"></div>
+				<a class="dropdown-item" data-nav="store.smry_activity" tkey="smry_act">Activity Summary</a>
+				<a class="dropdown-item" data-nav="store.dtl_activity" tkey="dtl_act">Activity Details</a>
+				<div class="dropdown-divider"></div>
+				<a class="dropdown-item" data-nav="store.export" tkey="export">Export</a>
+			  </div>
+			</li>
+			{% endif %}
+			<li class="nav-item dropdown">
+			  <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+				<i class="bi bi-gear"></i>
+			  </a>
+			  <div class="dropdown-menu dropdown-menu-end">
+				<!--<a class="dropdown-item" data-nav="store.diagnostic_dtl"><i class="bi bi-activity"></i> Diagnostic</a>-->
+				<!-- <a class="dropdown-item" href="/" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a> -->
+				<a class="dropdown-item" href="#" onclick="_app.Logout_page();">
+				  <i class="bi bi-box-arrow-right"></i> Logout
+				</a>
+			  </div>
+			  
+			</li>
+
+      </ul>
+    </div>
+  </nav>
+
+  {% block subheader %}
+  <!-- Subheader content goes here -->
+  {% endblock %}
+</div>
+{% endblock %}
+
+
+{% block body %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-dark p-1" style="height:30px">
+  <div class="w-100">
+	<p class="text-light mt-3 float-start ps-3" tkey="pwd_by_thikar">&copy; Powered by Thinkar Neev</p>
+	<p class="text-light mt-3 float-end pe-3">{{ses.user.user_name}} | {{ses.user.org_name}}</p>
+  </div>
+</footer>
+{% endblock %}
+
+

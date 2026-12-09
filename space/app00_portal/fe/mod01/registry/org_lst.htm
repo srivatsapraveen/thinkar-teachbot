@@ -1,0 +1,43 @@
+<!-- Add this style at the top if not already included globally -->
+<style>
+  .main-content {
+    margin-left: 230px; /* Width of your sidebar */
+    transition: margin-left 0.3s;
+  }
+
+  body.sidebar-collapsed .main-content {
+    margin-left: -50px;
+  }
+</style>
+
+<!-- Wrap everything in main-content -->
+<div class="main-content">
+  <div id="x-main" class="container-fluid mt-4">
+    <div class="card shadow-sm rounded-3">
+      
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0 ps-2">Organizations</h5>
+
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- Search Input -->
+          <div class="input-group input-group-sm" style="width: 250px;">
+            <input id="search-centers" type="text" class="form-control" placeholder="Search Institutions" aria-label="Search">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+          </div>
+
+          <!-- Add Button -->
+          <button id="btnNew" class="btn btn-primary btn-sm d-flex align-items-center justify-content-center" 
+                  style="width: 60px; height: 30px;" title="Add New">
+            <i class="bi bi-dpad"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="x-centers" class="card-body px-3 py-2">
+        <!-- Center list will be rendered here -->
+      </div>
+
+    </div>
+  </div>
+</div>

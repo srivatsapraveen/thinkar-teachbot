@@ -1,0 +1,380 @@
+_cp = _app.curr_page;
+_cp.data = {};
+_cp.on = {};
+
+// ================= INIT =================
+_cp.init = function() {
+    _cp.views.page = './fe/app/25015/mod01/web/hackathon/hackathon_dtl.htm';
+    _cp.api.item = '/be/app/25015/api/app25015_neev_challenge/be/mod01/hackathon/';
+
+    // EDIT Mode
+    if (_cp.params !== '') {
+        _app.get(_cp.api.item + _cp.params, function(item_data) {
+            _app.log("item_data............")
+            _app.log(item_data)
+            _cp.render_page(_cp.views.page, item_data);
+            _cp.load();
+        });
+    } else {
+        _cp.render_page(_cp.views.page, '');
+        _cp.load();
+    }
+};
+
+// ================= LOAD =================
+_cp.load = function() {
+    var orgId = _app.curr_ses.user.org_id;
+
+    // Set current user's district info
+    $('#org_district_id').val(_app.curr_ses.user.members[0].org_district_id);
+    $('#org_district_name').val(_app.curr_ses.user.members[0].org_district_);
+
+    // ---------------- Season Filter ----------------
+    _app.get(
+        '/be/app/25015/api/app25015_neev_challenge/be/mod01/season?org=' + orgId,
+        function(season_data) {
+            _cp.data.seasons = season_data.seasons || [];
+            season.init(_cp.data.seasons, 'Select Season', '_id', 'season_name', ':auto');
+        }
+    );
+
+    // ---------------- Circle & District Filter ----------------
+    _app.get('/fe/app/00/lib/data/districts.json?2', function(loc_data){
+        // Load active circles
+        const activeCircles = loc_data.circles.filter(circle => circle.active === "Y");
+        circle_select.init(activeCircles, 'Select Circle', 'code', 'name', ':auto');
+
+        // Pre-select user's circle if available
+        const userCircleCode = _app.curr_ses.user.members[0].circle_code || '';
+        if(userCircleCode) circle_select.set(userCircleCode);
+
+        // Load districts for selected circle and pre-select user's district
+        _cp.on.filter_district(true);  // true = set default user district
+    });
+
+    // Bind event for Circle change
+    _app.bind_event('#sel_circle_select', 'change', function(){ 
+        _cp.on.filter_district(false); 
+        _cp.on.filter_center();
+    });
+
+    // Bind event for District change
+    _app.bind_event('#sel_dist_select', 'change', function(){ 
+        _cp.on.filter_center(); 
+    });
+
+    // ---------------- Button & File Events ----------------
+    _app.bind_event('#btnCancel', 'click', _cp.on.Cancel);
+    _app.bind_event('#btnSave', 'click', _cp.on.Save);
+    _app.bind_event('#btnPush', 'click', _cp.on.push_judge);
+    _app.bind_event('#btninviteJudge', 'click', _cp.on.push_judge);
+    _app.bind_event('.btnUpload', 'click', _cp.on.SelectFile);
+    _app.bind_event('.btnDelete', 'click', _cp.on.DeleteFile);
+    _app.bind_event('#fileUpload', 'change', _cp.on.UploadFile);
+    _app.bind_event('#txt_email', 'change', _cp.on.chkEmail);
+    _app.bind_event('#txt_phone', 'change', _cp.on.chkPhone);
+
+    _cp.on.SetFile();
+};
+
+// ================= Circle → District =================
+_cp.on.filter_district = function(setDefault=false) {
+    const sel_circle = $("#sel_circle_select").val();
+
+    _app.get('/fe/app/00/lib/data/districts.json?2', function(loc_data) {
+        const circle = loc_data.circles.find(c => c.code === sel_circle);
+        const activeDistricts = circle && Array.isArray(circle.districts) 
+            ? circle.districts.filter(d => d.active === "Y") 
+            : [];
+
+        dist_select.init(activeDistricts, 'Select District', 'code', 'name', ':auto');
+
+        if(setDefault){
+            const userDistrictCode = _app.curr_ses.user.members[0].org_district_id || '';
+            if(userDistrictCode) dist_select.set(userDistrictCode);
+        } else {
+            if ($('#sel_dist_select').val() === null) dist_select.set('');
+        }
+
+        // Filter centers after district load
+        _cp.on.filter_center();
+    });
+};
+
+// ================= Center Filter by Circle & District =================
+_cp.on.filter_center = function() {
+    var orgId = _app.curr_ses.user.org_id;
+    var selCircle = $('#sel_circle_select').val();
+    var selDistrict = $('#sel_dist_select').val();
+
+    _app.get('/be/app/25015/api/app25015_neev_challenge/be/mod01/org?type=CR&org=' + orgId, function(data) {
+        var allCenters = data.orgs || [];
+
+        // Filter centers by selected circle & district
+        var filteredCenters = allCenters.filter(function(c) {
+            return c.org_circle_name === selCircle && c.org_district_id === selDistrict;
+        });
+
+        _cp.data.centers = filteredCenters;
+        cen.init(filteredCenters, 'Select Center', '_id', 'center_name', ':auto');
+    });
+
+
+// ================= Judge, Email, Phone, Milestones, Save/Cancel, File Handling =================
+// (Keep all your existing _cp.on.push_judge, chkEmail, chkPhone, push_milestone, pull_milestone, Cancel, Save, SetFile, SelectFile, UploadFile, DeleteFile as is)
+
+
+
+    // ---------------- Button & File Events ----------------
+    _app.bind_event('#btnCancel', 'click', _cp.on.Cancel);
+    _app.bind_event('#btnSave', 'click', _cp.on.Save);
+    _app.bind_event('#btnPush', 'click', _cp.on.push_judge);
+    _app.bind_event('#btninviteJudge', 'click', _cp.on.push_judge);
+    _app.bind_event('.btnUpload', 'click', _cp.on.SelectFile);
+    _app.bind_event('.btnDelete', 'click', _cp.on.DeleteFile);
+    _app.bind_event('#fileUpload', 'change', _cp.on.UploadFile);
+    _app.bind_event('#txt_email', 'change', _cp.on.chkEmail);
+    _app.bind_event('#txt_phone', 'change', _cp.on.chkPhone);
+
+    _cp.on.SetFile();
+};
+
+// ================= Circle → District =================
+_cp.on.filter_district = function(setDefault=false) {
+    const sel_circle = $("#sel_circle_select").val();
+
+    _app.get('/fe/app/00/lib/data/districts.json?2', function(loc_data) {
+        const circle = loc_data.circles.find(c => c.code === sel_circle);
+        const activeDistricts = circle && Array.isArray(circle.districts) 
+            ? circle.districts.filter(d => d.active === "Y") 
+            : [];
+
+        dist_select.init(activeDistricts, 'Select District', 'code', 'name', ':auto');
+
+        if(setDefault){
+            const userDistrictCode = _app.curr_ses.user.members[0].org_district_id || '';
+            if(userDistrictCode) dist_select.set(userDistrictCode);
+        } else {
+            if ($('#sel_dist_select').val() === null) dist_select.set('');
+        }
+
+        // Filter centers after district load
+        _cp.on.filter_center();
+    });
+};
+
+_cp.on.filter_center = function() {
+    var orgId = _app.curr_ses.user.org_id;
+    var selCircle = $('#sel_circle_select').val();   // This should be circle code
+    var selDistrict = $('#sel_dist_select').val();   // This should be district id
+
+    _app.get('/be/app/25015/api/app25015_neev_challenge/be/mod01/org?type=CR&org=' + orgId, function(data) {
+        var allCenters = data.orgs || [];
+
+        // Filter centers by selected circle code & district id
+        var filteredCenters = allCenters.filter(function(c) {
+            return c.org_circle_id === selCircle && c.org_district_id === selDistrict;
+        });
+
+        _cp.data.centers = filteredCenters;
+
+        // If no filtered centers, optionally show all centers
+        if(filteredCenters.length === 0) filteredCenters = allCenters;
+
+        // Initialize x-select
+        cen.init(filteredCenters, 'Select Center', '_id', 'center_name', ':auto');
+
+        // Optionally pre-select the first center if only one exists
+        if(filteredCenters.length === 1){
+            cen.set(filteredCenters[0]._id);
+        }
+    });
+};
+
+_cp.on.push_judge = function(){
+
+	var hackathonId = _cp.params;
+
+	_app.post_form(
+		$('#form_judge'),
+		_cp.api.item + hackathonId + '/judge',
+		function(){
+			_app.nav_page('store.hackathon_dtl', hackathonId);
+		}
+	);
+
+	return false;
+};
+
+
+_cp.on.pull_judge = function(judgeId){
+
+	if (!_cp.params) return false;
+
+	_app.del(
+		_cp.api.item + _cp.params + '/judge/' + judgeId,
+		function(){
+			_app.nav_page('store.hackathon_dtl', _cp.params);
+		}
+	);
+
+	return false;
+};
+
+
+// ---------------- Email Check ----------------
+
+_cp.on.chkEmail = function(){
+
+	if ($('#txt_email').val() === ''){
+		$('#txt_user_id,#txt_phone,#txt_display_name,#txt_pwd').val('');
+		$('#txt_display_name,#txt_pwd').prop('readOnly', false);
+	}
+	else{
+		_app.get(
+			'/be/app/00/api/mod01/user/account/email/' + $('#txt_email').val(),
+			function(user_data){
+				if(user_data.exists === 'Y'){
+					$('#txt_user_id').val(user_data.user._id);
+					$('#txt_phone').val(user_data.user.phone);
+					$('#txt_display_name').val(user_data.user.display_name);
+					$('#txt_pwd').val('');
+					$('#txt_display_name,#txt_pwd').prop('readOnly', true);
+				}
+			}
+		);
+	}
+};
+
+
+// ---------------- Phone Check ----------------
+
+_cp.on.chkPhone = function(){
+
+	if ($('#txt_phone').val() === ''){
+		$('#txt_user_id,#txt_email,#txt_display_name,#txt_pwd').val('');
+		$('#txt_display_name,#txt_pwd').prop('readOnly', false);
+	}
+	else{
+		_app.get(
+			'/be/app/00/api/mod01/user/account/phone/' + $('#txt_phone').val(),
+			function(user_data){
+				if(user_data.exists === 'Y'){
+					$('#txt_user_id').val(user_data.user._id);
+					$('#txt_email').val(user_data.user.email);
+					$('#txt_display_name').val(user_data.user.display_name);
+					$('#txt_pwd').val('');
+					$('#txt_display_name,#txt_pwd').prop('readOnly', true);
+				}
+			}
+		);
+	}
+};
+
+
+// ---------------- Milestone ----------------
+
+_cp.on.push_milestone = function(){
+
+	var hackathonId = _cp.params;
+
+	var data = {
+		m_type: $('#types').val(),
+		m_date: $('#date').val(),
+		notes: $('#notes').val()
+	};
+
+	_app.post(
+		_cp.api.item + hackathonId + '/milestone',
+		JSON.stringify(data),
+		function(){
+			_app.nav_page('store.hackathon_dtl', hackathonId);
+		}
+	);
+
+	return false;
+};
+
+
+_cp.on.pull_milestone = function(milestoneId){
+
+	if (!_cp.params) return false;
+
+	_app.del(
+		_cp.api.item + _cp.params + '/milestone/' + milestoneId,
+		function(){
+			_app.nav_page('store.hackathon_dtl', _cp.params);
+		}
+	);
+
+	return false;
+};
+
+
+
+// ---------------- Save & Cancel ----------------
+
+_cp.on.Cancel = function(){
+	_app.nav_page('store.hackathon_lst');
+	return false;
+};
+
+
+_cp.on.Save = function(){
+	_app.post_form($('#form_hack'), _cp.api.item + _cp.params, function(){
+		_app.nav_page('store.hackathon_lst');
+	});
+	return false;
+};
+
+
+// ---------------- File Handling ----------------
+
+_cp.on.SetFile = function(){
+
+	if ($('#imageUrl').val() === ''){
+		$(".btnDelete").hide();
+		$(".btnUpload").show();
+	}
+	else{
+		$(".btnUpload").hide();
+		$(".btnDelete").show();
+	}
+};
+
+
+_cp.on.SelectFile = function(){
+	document.getElementById('fileUpload').click();
+};
+
+
+_cp.on.UploadFile = function(){
+
+	const img_file = document.getElementById('fileUpload').files[0];
+
+	if (!img_file) return;
+
+	var formData = new FormData();
+	formData.append('file', img_file);
+
+	_app.post_file('/be/app/25015/upload/', formData, function(resp){
+
+		if (resp.success === "Y"){
+			$('#imageUrl').val(resp.blob_url);
+			_cp.on.SetFile();
+		}
+
+	});
+
+};
+
+
+_cp.on.DeleteFile = function(){
+	$('#imageUrl').val('');
+	_cp.on.SetFile();
+};
+
+
+// Init
+_cp.init();
+

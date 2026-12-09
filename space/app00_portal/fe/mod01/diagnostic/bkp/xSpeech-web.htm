@@ -1,0 +1,183 @@
+{% extends "fe/app/00/main/base/base_web.htm" %}
+
+{% block main %}
+<div class="container-full m-0 p-0">
+
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+    .pulse {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      margin-right: 5px;
+      animation: pulse 1s infinite;
+    }
+
+    /* ── Light input surfaces — avoids all dark-cascade colour issues ── */
+    #ttsText,
+    #ttsLang, #voiceSelect,
+    #sttLang, #sttMode,
+    #transcript {
+      background-color: #f8f9fa !important;
+      color: #212529 !important;
+      border-color: #ced4da !important;
+    }
+
+    /* ── Transcript interim / final colours on light background ── */
+    .t-final   { color: #212529; }
+    .t-interim { color: #856404; }   /* Bootstrap warning-emphasis — readable on light bg */
+
+    /* ── contenteditable placeholder via CSS ── */
+    #transcript:empty::before,
+    #transcript.is-empty::before {
+      content: attr(data-placeholder);
+      color: #6c757d;
+      font-size: .875em;
+      pointer-events: none;
+    }
+  </style>
+
+  <h1 class="h5 text-success mb-0">xSpeech</h1>
+  <p class="text-uppercase text-secondary small mb-3">
+    SpeechSynthesis + SpeechRecognition · cross-browser demo
+  </p>
+
+  <div class="row g-3">
+
+    <!-- ── TTS Card ──────────────────────────────────────────────────────── -->
+    <div class="col-12 col-md-6">
+      <div class="card bg-secondary-subtle text-body h-100">
+        <div class="card-body p-3">
+          <h3 class="card-title text-success text-uppercase small fw-bold mb-2">
+            🔊 Text → Speech
+          </h3>
+
+          <textarea
+            id="ttsText"
+            class="form-control form-control-sm mb-2"
+            rows="2"
+            placeholder="Text to speak…"
+          >Hello! I am xSpeech, your cross-browser speech wrapper.</textarea>
+
+          <!-- Language + Voice on one row -->
+          <div class="row g-2 mb-2">
+            <div class="col">
+              <label class="form-label small mb-1" for="ttsLang">Language</label>
+              <select id="ttsLang" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col">
+              <label class="form-label small mb-1" for="voiceSelect">Voice</label>
+              <select id="voiceSelect" class="form-select form-select-sm">
+                <option value="">Default</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Settings toggle -->
+          <button
+            class="btn btn-outline-secondary btn-sm mb-2"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#ttsSettings"
+            aria-expanded="false"
+            aria-controls="ttsSettings"
+          >
+            ⚙ Settings
+          </button>
+
+          <div class="collapse" id="ttsSettings">
+            <div class="border border-secondary rounded p-2 mb-2 bg-dark">
+              <label class="form-label small mb-1" for="rateRange">Rate — <span id="rateVal">1</span></label>
+              <input type="range" id="rateRange" class="form-range mb-2" min="0.5" max="2" step="0.1" value="1" />
+
+              <label class="form-label small mb-1" for="pitchRange">Pitch — <span id="pitchVal">1</span></label>
+              <input type="range" id="pitchRange" class="form-range mb-2" min="0" max="2" step="0.1" value="1" />
+
+              <label class="form-label small mb-1" for="volRange">Volume — <span id="volVal">1</span></label>
+              <input type="range" id="volRange" class="form-range mb-0" min="0" max="1" step="0.05" value="1" />
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <button class="btn btn-success btn-sm"           id="btnSpeak">Speak</button>
+            <button class="btn btn-outline-secondary btn-sm" id="btnPause">Pause</button>
+            <button class="btn btn-outline-secondary btn-sm" id="btnResume">Resume</button>
+            <button class="btn btn-outline-danger btn-sm"    id="btnStop">Stop</button>
+          </div>
+
+          <div id="ttsStatus" class="alert alert-secondary py-1 small mb-0" role="status">idle</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STT Card ──────────────────────────────────────────────────────── -->
+    <div class="col-12 col-md-6">
+      <div class="card bg-secondary-subtle text-body h-100">
+        <div class="card-body p-3">
+          <h3 class="card-title text-success text-uppercase small fw-bold mb-2">
+            🎙 Speech → Text
+          </h3>
+
+          <!-- Language + Mode on one row -->
+          <div class="row g-2 mb-2">
+            <div class="col">
+              <label class="form-label small mb-1" for="sttLang">Language</label>
+              <select id="sttLang" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col">
+              <label class="form-label small mb-1" for="sttMode">Mode</label>
+              <select id="sttMode" class="form-select form-select-sm">
+                <option value="once">Single utterance</option>
+                <option value="continuous" selected>Continuous</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="interimCheck" checked />
+            <label class="form-check-label small" for="interimCheck">Show interim results</label>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <button class="btn btn-success btn-sm"        id="btnListen">Start Listening</button>
+            <button class="btn btn-outline-danger btn-sm" id="btnStopListen" disabled>Stop</button>
+            <button class="btn btn-outline-secondary btn-sm" id="btnClear">Clear</button>
+          </div>
+
+          <div id="sttStatus" class="alert alert-secondary py-1 small mb-2" role="status">idle</div>
+
+          <!-- Transcript display -->
+          <div
+            id="transcript"
+            class="border rounded p-2 mb-2"
+            style="min-height:5rem"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Transcript"
+            data-placeholder="transcript will appear here… (or use Win+H to dictate)"
+          ></div>
+
+          <!-- Colour legend -->
+          <div class="d-flex flex-wrap gap-3 mb-2">
+            <div class="d-flex align-items-center gap-1">
+              <span class="badge rounded-pill bg-light text-dark">&nbsp;</span>
+              <span class="text-secondary small">Final</span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <span class="badge rounded-pill bg-warning text-dark">&nbsp;</span>
+              <span class="text-secondary small">Interim</span>
+            </div>
+          </div>
+
+          <!-- Browser behaviour note — populated by xSpeech-demo.js -->
+          <div id="browserNote" class="alert alert-info py-1 small mb-0">
+            Detecting browser…
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /row -->
+<div>
+{% endblock %}

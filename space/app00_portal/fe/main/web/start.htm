@@ -1,0 +1,44 @@
+{% extends "fe/app/00/main/base/base_site.htm" %}
+
+{% block main %}
+<main class="main">
+<div class="container-fluid" style="padding-top:40px;">
+
+<div class="row" id="prog_list">
+<h3 class="mx-2 mt-0">Select a Programs</h3>
+<p class="mx-2 mt-0">You are part of multiple programs. Choose one to work with.</p>
+
+{% for item in programs %}
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card program-card h-100" 
+         data-prog-id="{{ item.prog_id }}" 
+         data-prog-name="{{ item.prog_name }}" 
+         data-org-id="{{ item.org_id }}" 
+         data-org-name="{{ item.org_name }}" 
+         data-app-id="{{ item.app_id }}" 
+		 data-org-partner-id="{{ member.org_partner_id }}" 
+         data-org-partner-name="{{ member.org_partner_name }}" 
+         onclick="_cp.on.select_prog(this)" 
+         style="cursor: pointer; transition: box-shadow 0.3s;">
+      <div class="card-body">
+        <!-- Title row with program name and arrow -->
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">{{ item.prog_name }}</h5>
+          <span class="fs-4 text-primary">&gt;</span>
+        </div>
+        <!-- Org name and user role -->
+        <p class="card-text text-muted mt-2">
+          Org: {{ item.org_name }}<br>
+          Application: {{ item.app_name }}
+        </p>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+
+</div>
+
+</div>
+</main>
+
+{% endblock %}	

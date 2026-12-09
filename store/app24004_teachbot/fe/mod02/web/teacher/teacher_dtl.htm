@@ -1,0 +1,103 @@
+{% extends "fe/app/24004/main/base/staff_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  
+  <div class="card-header" style="height:45px">
+    <h5 class="float-start ps-2">Teacher</h5>
+
+    <button type="button" id="btnCancel" class="btn btn-primary btn-sm float-end ms-2">Close</button>
+    <button type="button" id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>
+  </div>
+
+  <div class="card-body">
+    <form method="post" id="teacher_form">
+
+      <!-- ================= COMMON HIDDEN FIELDS ================= -->
+      <div>
+        <input type="hidden" id="org_id" value="{{ses.app.member.org_id}}" name="org_id">
+        <input type="hidden" id="org_name" value="{{ses.app.member.org_name}}" name="org_name">
+        <input type="hidden" id="role_id" value="MEMBER" name="role_id">
+        <input type="hidden" id="role_name" value="Member" name="role_name">
+        <input type="hidden" id="app_role_id" value="TEACHER" name="app_role_id">
+        <input type="hidden" id="app_role_name" value="Teacher" name="app_role_name">
+
+        <input type="hidden" id="circle_id" value="{{ses.app.member.circle_id}}" name="circle_id">
+        <input type="hidden" id="circle_name" value="{{ses.app.member.circle_name}}" name="circle_name">
+        <input type="hidden" id="district_id" value="{{ses.app.member.district_id}}" name="district_id">
+        <input type="hidden" id="district_name" value="{{ses.app.member.district_name}}" name="district_name">
+        <input type="hidden" id="hub_id" value="{{ses.app.member.hub_id}}" name="hub_id">
+        <input type="hidden" id="hub_name" value="{{ses.app.member.hub_name}}" name="hub_name">
+
+        <input type="hidden" id="partner_id" value="{{ses.app.member.org_partner_id}}" name="org_partner_id">
+        <input type="hidden" id="partner_name" value="{{ses.app.member.org_partner_name}}" name="org_partner_name">
+
+        <input type="hidden" id="txt_user_id" name="user_id" value="{{user_id}}">
+      </div>
+
+      <!-- ================= SINGLE SECTION ================= -->
+      <div id="single_section">
+
+        <div class="row">
+          <div class="col-3 mt-2">
+            <label class="form-label">E-mail</label>
+            <input type="text" class="form-control" id="txt_email" value="{{email}}" name="email" autocomplete="off">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Phone Number</label>
+            <input type="text" class="form-control" id="txt_phone" value="{{phone}}" name="phone" autocomplete="off">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">User Name</label>
+            <input type="text" class="form-control" id="txt_display_name" value="{{display_name}}" name="display_name" required>
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="txt_pwd" name="pwd" autocomplete="off">
+          </div>
+        </div>
+
+        <hr style="margin-top: 30px; border-top: 2px solid #28282B;">
+
+        <div class="row">
+          <div class="col-3">
+            <label class="form-label">Grade</label>
+            <x-select id='filter_grade' class="form-select" 
+              x-value-id="{{grade_id}}" x-value-disp="{{grade_name}}" 
+              x-name-id="grade_id" x-name-disp="grade_name">
+            </x-select>
+          </div>
+
+          <div class="col-3">
+            <label class="form-label">Section</label>
+            <input type="text" class="form-control" id="section" value="{{section}}" name="section">
+          </div>
+        </div>
+
+      </div>
+      <!-- ================= END SINGLE ================= -->
+
+
+      <!-- ================= BULK SECTION ================= -->
+      <div id="bulk_section" style="display:none;">
+
+        <div class="mt-2">
+          <label class="form-label">Bulk Upload (Paste Data)</label>
+
+          <textarea id="bulk_data" class="form-control" rows="10">display_name,email,phone,pwd(Paste data below)</textarea>
+
+          <button type="button" id="btnBulkUpload" class="btn btn-primary mt-2">
+            Upload
+          </button>
+        </div>
+
+      </div>
+      <!-- ================= END BULK ================= -->
+
+    </form>
+  </div>
+</div>
+{% endblock %}

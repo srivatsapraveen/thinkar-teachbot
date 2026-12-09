@@ -1,0 +1,103 @@
+{% block topheader %}
+<div id="x-header">
+  <nav class="navbar navbar-expand navbar-dark fixed-top bg-success p-1" style="height: 42px;">
+    <div class="container-fluid">
+      <div class="navbar-brand d-flex align-items-center">
+        <img class="p-1" style="height: 40px;" src="/fe/rubix/lib/data/tens/{{ses.ten.org}}/logo.png" alt="Logo">
+        <span class="d-md-inline text-white ms-2" id="net_name">{{ses.ten.title}}</span>
+      </div>
+
+      <!-- Sidebar toggle (commented out) -->
+      <!--
+      <a class="navbar-toggler-icon sidebar-toggle d-md-none" href="#" id="showsidebar" data-toggle="sidebar" aria-label="Hide Sidebar"></a>
+      -->
+
+      <ul class="navbar-nav ms-auto">
+        <!--
+		<li class="nav-item">
+          <a class="nav-link" data-nav="store.v2_book_lst" tkey="NewVersion">New Version</a>
+        </li>
+		-->
+		
+        {% if ses.user.role_id in ['STAFF'] %}
+        <li class="nav-item">
+          <a class="nav-link" data-nav="store.teach_book_lst" tkey="Catalog">Catalog</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+            <span class="nav-link-title" tkey="Staff">Staff</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end">
+            <a class="dropdown-item" data-nav="store.student_lst" tkey="Students">Students</a>
+            <a class="dropdown-item" data-nav="store.teacher_lst" tkey="Teachers">Teachers</a>
+            <a class="dropdown-item" data-nav="store.section_lst" tkey="Sections">Sections</a>
+            <a class="dropdown-item" data-nav="store.school_lst" tkey="All School">All Schools</a>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+            <span class="nav-link-title" tkey="Reports">Reports</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end">
+            <a class="dropdown-item" data-nav="store.smry_report" tkey="Summary">Engagement Summary</a>
+				<a class="dropdown-item" data-nav="store.dtl_report" tkey="Details">Engagement Details</a>
+				<div class="dropdown-divider"></div>
+				<a class="dropdown-item" data-nav="store.smry_activity" tkey="smry_act">Activity Summary</a>
+				<a class="dropdown-item" data-nav="store.dtl_activity" tkey="dtl_act">Activity Details</a>
+          </div>
+        </li>
+        {% endif %}
+
+		<!--
+        <li class="nav-item dropdown">
+          <a class="nav-link nav-profile d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+            <span class="d-none d-md-block dropdown-toggle px-2"><i class="bi bi-translate"></i></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown03">
+            <li><a class="dropdown-item x-go" href="#" onclick="_cp.set_lang('en');"><span class="fi fi-gb-eng"></span> <span tkey="english">English</span></a></li>
+            <li><a class="dropdown-item x-go" href="#" onclick="_cp.set_lang('kn');"><span class="fi fi-in"></span> <span tkey="kannada">Kannada</span></a></li>
+            <li><a class="dropdown-item x-go" href="#" onclick="_cp.set_lang('mr');"><span class="fi fi-in"></span> <span tkey="Marathi">Marathi</span></a></li>
+          </ul>
+        </li>
+		-->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+            <i class="bi bi-gear"></i>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end">
+            <!--<a class="dropdown-item" data-nav="store.diagnostic_dtl"><i class="bi bi-activity"></i> Diagnostic</a>-->
+            <!-- <a class="dropdown-item" href="/" onclick="_app.Logout();"><i class="bi bi-box-arrow-right"></i> Logout</a> -->
+			<a class="dropdown-item" href="#" onclick="_app.Logout_page();">
+			  <i class="bi bi-box-arrow-right"></i> Logout
+			</a>
+          </div>
+        </li>
+		
+      </ul>
+    </div>
+  </nav>
+
+  {% block subheader %}
+  <!-- Subheader content goes here -->
+  {% endblock %}
+</div>
+{% endblock %}
+
+
+{% block body %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-dark p-1" style="height:30px">
+  <div class="w-100">
+	<!-- <p class="text-light mt-3 float-start ps-3" tkey="pwd_by_thikar">&copy; Powered by Thinkar Rubix</p> -->
+	<p class="text-light mt-3 float-end pe-3">{{ses.user.user_name}} | {{ses.user.org_name}}</p>
+	
+  </div>
+</footer>
+{% endblock %}
+
+

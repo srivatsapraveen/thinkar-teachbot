@@ -1,0 +1,17 @@
+{
+  "books": [
+    {
+      "_id": "04",
+      "title": "Personal & Environmental Hygiene",
+      "subject_id": "gs",
+      "subject_name": "General Studies",
+      "grade_id": "4",
+      "grade_name": "Class 4",
+      "board_id": "ncert",
+      "board_name": "Ncert",
+      "status": "Approved",
+      "desc": "Learn English with engaging NCERT-based lessons and resources for Class 4.",
+      "imgurl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMEvvjdTQ4ApFjRUDjxvITW5nBhEqUcupDqXOUN2klWIZS7sVY_jBnI-_BfKKZlqh_pLg&usqp=CAU"
+    }
+  ]
+}

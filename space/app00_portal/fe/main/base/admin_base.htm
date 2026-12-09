@@ -1,0 +1,59 @@
+{% block topheader %}
+<div id='x-header'>
+	<nav class="navbar navbar-expand navbar-dark fixed-top bg-dark p-1" style="height:40px">
+	  <div class="container-fluid">
+		<p class="navbar-brand my-0 ms-2" tkey="thinkar_foundation">Thinkar Foundation</p>
+
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+		  <span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarCollapse">
+		  <ul class="navbar-nav ms-auto">
+						
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" id="dropdownasset" href="#navbar-help" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
+					Masters
+				</a>
+				<div class="dropdown-menu dropdown-menu-end">	
+					<a class="dropdown-item" href="#" data-nav="space.org_lst">Organizations</a>
+					<a class="dropdown-item" href="#" data-nav="space.user_lst">Users</a>
+					<!--<a class="dropdown-item" href="#" data-nav="space.partner_lst">Partners</a>-->
+					<a class="dropdown-item" href="#" >Locations</a>
+				</div>
+			</li>	
+			
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#" id="dropdown03" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-gear"></i></a>
+				<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown03">	
+				  <a class="dropdown-item" href="#" data-nav="space.program_lst">Apps</a>
+				  <a class="dropdown-item" href="/fe/neev/main/web/index.htm">Settings</a>
+				  <li><a class="dropdown-item" href="/neev/web">Logout</a></li>
+				</ul>
+			</li>
+		
+		  </ul>
+		</div>
+	  </div>
+	</nav>
+	{% block subheader %}
+	
+	{% endblock %}
+</div>	
+{% endblock %}
+
+{% block body %}
+
+{% endblock %}
+
+{% block footer %}
+<footer class="navbar navbar-expand navbar-dark fixed-bottom bg-dark p-1" style="height:30px">
+  <div class="w-100">
+	<p class="text-light mt-3 float-start ps-3">&copy; Powered by Thinkar Labs</p>
+	<p class="text-light mt-3 float-end pe-3">{{ses.user.name}} | {{ses.user.org_name}}</p>
+  </div>
+</footer>
+{% endblock %}
+
+
+
+

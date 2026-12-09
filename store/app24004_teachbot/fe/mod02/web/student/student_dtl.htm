@@ -1,0 +1,151 @@
+{% extends "fe/app/24004/main/base/staff_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+
+  <div class="card-header" style="height:45px">
+    <h5 class="float-start ps-2" tkey="Student Detail">Student Detail</h5>
+
+    <button type="button" class="btn btn-primary btn-sm float-end ms-2" id="btnCancel" tkey="Close">
+      Close
+    </button>
+
+    <button type="button" class="btn btn-success btn-sm float-end ms-2" id="btnSave" tkey="Save">
+      Save
+    </button>
+  </div>
+
+  <div class="card-body">
+    <form method="post" id="student_form">
+
+      <!-- ================= COMMON HIDDEN FIELDS ================= -->
+      <div>
+        <input type="hidden" id="org_id" value="{{ses.app.member.org_id}}" name="org_id">
+        <input type="hidden" id="org_name" value="{{ses.app.member.org_name}}" name="org_name">
+
+        <input type="hidden" id="role_id" value="MEMBER" name="role_id">
+        <input type="hidden" id="role_name" value="Member" name="role_name">
+
+        <input type="hidden" id="app_role_id" value="STUDENT" name="app_role_id">
+        <input type="hidden" id="app_role_name" value="Student" name="app_role_name">
+
+        <input type="hidden" id="circle_id" value="{{ses.app.member.circle_id}}" name="circle_id">
+        <input type="hidden" id="circle_name" value="{{ses.app.member.circle_name}}" name="circle_name">
+
+        <input type="hidden" id="district_id" value="{{ses.app.member.district_id}}" name="district_id">
+        <input type="hidden" id="district_name" value="{{ses.app.member.district_name}}" name="district_name">
+
+        <input type="hidden" id="hub_id" value="{{ses.app.member.hub_id}}" name="hub_id">
+        <input type="hidden" id="hub_name" value="{{ses.app.member.hub_name}}" name="hub_name">
+
+        <input type="hidden" id="partner_id" value="{{ses.app.member.org_partner_id}}" name="org_partner_id">
+        <input type="hidden" id="partner_name" value="{{ses.app.member.org_partner_name}}" name="org_partner_name">
+
+        <input type="hidden" id="txt_user_id" value="{{user_id}}" name="user_id">
+      </div>
+
+      <!-- ================= SINGLE SECTION ================= -->
+      <div id="single_section">
+
+        <div class="row">
+
+          <div class="col-3 mt-2">
+            <label class="form-label">E-mail</label>
+            <input type="text" class="form-control" id="txt_email" value="{{email}}" name="email" autocomplete="off">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Phone Number</label>
+            <input type="text" class="form-control" id="txt_phone" value="{{phone}}" name="phone" autocomplete="off">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">User Name</label>
+            <input type="text" class="form-control" id="txt_display_name" value="{{display_name}}" name="display_name">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="txt_pwd" name="pwd" autocomplete="off">
+          </div>
+
+        </div>
+
+        <hr style="margin-top:30px; border-top:2px solid #28282B;">
+
+        <div class="row">
+
+          <div class="col-3 mt-2">
+            <label class="form-label">DOB</label>
+            <input type="date" class="form-control" id="dob" value="{{dob}}" name="dob">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Age</label>
+            <input type="number" class="form-control" id="age" value="{{age}}" name="age">
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Gender</label>
+            <x-select id="gender" class="form-select"
+              x-value-id="{{gender_id}}"
+              x-value-disp="{{gender_name}}"
+              x-name-id="gender_id"
+              x-name-disp="gender_name">
+              <option value="">Select Gender</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="O">Other</option>
+            </x-select>
+          </div>
+
+          <div class="col-3 mt-2">
+            <label class="form-label">Roll Number</label>
+            <input type="number" class="form-control" id="rollno" value="{{rollno}}" name="rollno">
+          </div>
+
+        </div>
+
+        <div class="row mt-3">
+
+          <div class="col-3">
+            <label class="form-label">Grade</label>
+            <x-select id="gradeid" class="form-select"
+              x-value-id="{{grade_id}}"
+              x-value-disp="{{grade_name}}"
+              x-name-id="grade_id"
+              x-name-disp="grade_name">
+            </x-select>
+          </div>
+
+          <div class="col-3">
+            <label class="form-label">Section</label>
+            <input type="text" class="form-control" id="section" value="{{section}}" name="section">
+          </div>
+
+        </div>
+
+      </div>
+      <!-- ================= END SINGLE SECTION ================= -->
+
+
+      <!-- ================= BULK SECTION ================= -->
+      <div id="bulk_section" style="display:none;">
+
+        <div class="mt-2">
+          <label class="form-label">Bulk Upload Students (Paste Data)</label>
+
+          <textarea id="bulk_student_data" class="form-control" rows="10">display_name,email,phone,pwd,gender,dob</textarea>
+
+          <button type="button" id="btnBulkStudentUpload" class="btn btn-primary mt-2">
+            Upload
+          </button>
+        </div>
+
+      </div>
+      <!-- ================= END BULK SECTION ================= -->
+
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{
+	
+	"NewVersion":"New Version",
+	"Catalog":"Catalog",
+	"TeachBot":"TeachBot",
+	"Reports":"Reports",
+	"Summary":"Summary",
+	"Details":"Detailed",
+	"Logout" : "Logout",
+	"BookCatalog":"Book Catalog",
+	"BookChapters":"Book Chapters",
+	"Open" : "Open",
+	"View" : "View",
+	"ChapterDetail" :"Chapter Detail",
+	"Home" : "Home",
+	"Book" : "Book",
+	"Video" : "Video",
+	"Ask" : "Ask",
+	"Quiz" :"Quiz",
+	"Close" :"Close",
+	"Chaptersummary" :"Chapter Summary",
+	"Topicsinclude" :"Topics include",
+	"chapter_detail_w" :"Chapter Detail (w)",
+	"chapter_detail_m" :"Chapter Detail (m)"
+	"Detailed Report" :"Detailed Report",
+	"Run" :"Run",
+	"SummaryReport" :"Summary Report",
+	"By" :"By",
+	"Count" :"Count"
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}

@@ -1,0 +1,108 @@
+<!-- Add this style at the top -->
+<style>
+  .main-content {
+    margin-left: 230px; /* Adjust based on actual sidebar width */
+    transition: margin-left 0.3s;
+  }
+
+  body.sidebar-collapsed .main-content {
+    margin-left: -50px; /* Adjust for collapsed sidebar */
+  }
+</style>
+
+<!-- Wrap all content inside .main-content -->
+<div class="main-content">
+  <div id="x-main" class="container-full mt-4">
+    <div class="card shadow-sm rounded-3">
+
+      <div class="card-header d-flex justify-content-between align-items-center" style="height: 55px;">
+        <h5 class="mb-0 ps-2">Member Detail</h5>
+        <div>
+          <button type="button" id="btnSave" class="btn btn-success btn-sm me-2">Save</button>
+          <button type="button" id="btnCancel" class="btn btn-primary btn-sm">Close</button>
+        </div>
+      </div>
+
+      <div class="card-body p-4">
+        <form method="post" id="user_form">
+
+          <div>          
+            <input type="hidden" class="form-control shadow-sm rounded-2" id="txt_org_partner_id" name="org_partner_id" value="{{org_partner_id}}">
+            <input type="hidden" class="form-control shadow-sm rounded-2" id="txt_org_partner_name" name="org_partner_name" value="{{org_partner_name}}">
+		  
+		</div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+              <label class="form-label">Organization</label>
+              <x-select id="org_select" class="form-select shadow-sm rounded-2" 
+                x-value-id="{{org_id}}" x-value-disp="{{org_name}}" 
+                x-name-id="org_id" x-name-disp="org_name" required>
+              </x-select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Role</label>
+              <x-select id="role_select" class="form-select shadow-sm rounded-2" 
+                x-value-id="{{role_id}}" x-value-disp="{{role_name}}" 
+                x-name-id="role_id" x-name-disp="role_name" required>
+                <option value="">Select a Role</option>
+                <option value="ADMIN">Admin</option>
+                <option value="STAFF">Staff</option>
+                <option value="MEMBER" disabled>Member</option>
+              </x-select>
+            </div>
+
+			<div class="col-md-3">
+                <label class="form-label">Circle</label>
+                <x-select id="circle_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}"
+                          x-name-id="circle_id" x-name-disp="circle_name">						  
+                </x-select>
+            </div>
+
+			<div class="col-md-3">
+                <label class="form-label">District</label>
+                <x-select id="dist_select" class="form-select shadow-sm rounded-2"
+                          x-value-id="{{district_id}}" x-value-disp="{{district_name}}"
+                          x-name-id="district_id" x-name-disp="district_name">
+                </x-select>
+           </div>
+			
+
+        </div>
+		  
+        <hr class="my-4 border-top border-2 border-dark">
+
+        <div class="row g-4">
+            <input type="hidden" class="form-control shadow-sm rounded-2" id="txt_user_id" name="user_id" value="{{user_id}}">
+		
+            <div class="col-md-3">
+              <label class="form-label" for="email">E-mail</label>
+              <input type="email" class="form-control shadow-sm rounded-2" id="txt_email" value="{{email}}" placeholder="E-mail" name="email">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label" for="phnn">Phone</label>
+              <input type="tel" pattern="(\d{1,10}|\+91-\d{10})" class="form-control shadow-sm rounded-2" id="txt_phone" value="{{phone}}" placeholder="+91-1234567890" name="phone">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label" for="display_name">User Name</label>
+              <input type="text" class="form-control shadow-sm rounded-2" id="txt_display_name" value="{{display_name}}" placeholder="User Name" name="display_name" required>
+            </div>
+
+            <div class="col-md-3" id='divpwd'>
+              <label class="form-label" for="display_name">Password</label>
+              <input type="password" class="form-control shadow-sm rounded-2" id="txt_pwd" value="{{pwd}}" placeholder="***" name="pwd" required>
+            </div>
+
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+	<div class="card-header" style="height:45px">
+		<h5 class="float-start ps-2">Chapters of {{ses.app.curr_book.book_name}}</h5>
+		
+		<div id="btnBack" class="button btn btn-primary btn-sm float-end ms-2"> Back</div>
+		{% if ses.app.staff.org_id == ses.app.curr_book.book_org and ses.app.staff.app_role_id != 'EDU' %}
+			<div id="btnAdd" class="button btn btn-primary btn-sm float-end ms-2"><i class="bi bi-dpad"></i> Add</div>	
+		{% endif %}
+
+			
+		
+		<div class="input-group input-group-sm float-end ms-2" style="width:200px;display:none">
+			<input id="txtSearch" type="text" class="form-control" aria-label="Search" placeholder="Type to search">
+			<span class="input-group-text"><i class="bi bi-search"></i></span>
+		</div>	
+		
+	</div>
+  
+	<div id="x-chapters" class="py-0 ps-4 px-1" style="width:99.4%">
+	</div>  
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,69 @@
+{
+  "books": [
+    {
+      "_id": "20",
+      "title": "Mathematics - Class 3",
+      "subject_id": "Math",
+      "subject_name": "Mathematics",
+      "grade_id": "3",
+      "grade_name": "Class 3",
+      "board_id": "ncert",
+      "board_name": "Ncert",
+      "status": "Approved",
+      "desc": "Learn basic arithmetic, shapes, and measurements with NCERT Class 3 Math book.",
+      "imgurl": "https://ncert.nic.in/textbook/pdf/cemm1cc.jpg"
+    },
+    {
+      "_id": "21",
+      "title": "Mathematics - Class 4",
+      "subject_id": "Math",
+      "subject_name": "Mathematics",
+      "grade_id": "4",
+      "grade_name": "Class 4",
+      "board_id": "ncert",
+      "board_name": "Ncert",
+      "status": "Approved",
+      "desc": "Build a strong foundation in math with engaging activities in Class 4 NCERT book.",
+      "imgurl": "https://ncert.nic.in/textbook/pdf/demm1cc.jpg"
+    },
+    {
+      "_id": "22",
+      "title": "Mathematics - Class 5",
+      "subject_id": "Math",
+      "subject_name": "Mathematics",
+      "grade_id": "5",
+      "grade_name": "Class 5",
+      "board_id": "cbse",
+      "board_name": "CBSE",
+      "status": "Approved",
+      "desc": "Understand key mathematical concepts like fractions, time, and geometry for Class 5.",
+      "imgurl": "https://ncert.nic.in/textbook/pdf/eemh1cc.jpg"
+    },
+    {
+      "_id": "23",
+      "title": "Mathematics - Class 6",
+      "subject_id": "Math",
+      "subject_name": "Mathematics",
+      "grade_id": "6",
+      "grade_name": "Class 6",
+      "board_id": "ncert",
+      "board_name": "Ncert",
+      "status": "Approved",
+      "desc": "Explore ratios, integers, algebra, and more with NCERT Class 6 Math.",
+      "imgurl": "https://ncert.nic.in/textbook/pdf/fegp1cc.jpg"
+    },
+    {
+      "_id": "24",
+      "title": "Mathematics - Class 7",
+      "subject_id": "Math",
+      "subject_name": "Mathematics",
+      "grade_id": "7",
+      "grade_name": "Class 7",
+      "board_id": "icse",
+      "board_name": "ICSE",
+      "status": "Approved",
+      "desc": "Master proportion, algebra, geometry, and data handling in Class 7 ICSE Math.",
+      "imgurl": "https://m.media-amazon.com/images/I/41oo1gGiM4L._AC_SY200_QL15_.jpg"
+    }
+  ]
+}

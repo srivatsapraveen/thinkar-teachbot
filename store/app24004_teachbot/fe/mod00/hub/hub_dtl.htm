@@ -1,0 +1,67 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  <div class="card-header" style="height:45px">
+	<h5 class="float-start">Hub Detail</h5>
+	
+	<button type="button" class="btn btn-primary btn-sm float-end ms-2" id='btnCancel'>Close</button>		
+	<button id="btnSave" class="btn btn-success btn-sm float-end ms-2">Save</button>		
+
+  </div>
+
+  <div class="card-body">
+	<form method="post" id="form_hub">
+	
+	  <div class='row'>
+		
+		<!-- <div class="col-md-3"> -->
+            <!-- <label class="form-label" for="partner">Partner</label> -->
+			<input type="hidden" class="form-control shadow-sm rounded-2" id="partner_id" name="partner_id">
+            <input type="hidden" class="form-control" id="partner_name" name="partner_name" readonly>
+        <!-- </div> -->
+
+		<!--
+		<div class="col-3">
+			<label class="form-label">Circle Name</label>			
+			{% if ses.user.app04.curr_role == 'Circle_Admin' %}
+				<input type="hidden" class="form-control shadow-sm rounded-2" id="txt_circle_id" name="circle_id">
+				<input type="text" class="form-control" id="txt_circle_name" name="circle_name" readonly>
+			{% else %}
+				<x-select id='filter_circle' class="form-select" 
+					x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}" 
+					x-name-id="circle_id" x-name-disp="circle_name">
+				</x-select>		
+			{% endif %}			
+		</div>
+		-->
+		
+		<div class="col-3">
+		<label class="form-label">Select a Circle</label>
+		<x-select id="circle_select" class="form-select shadow-sm rounded-2"
+				  x-value-id="{{circle_id}}" x-value-disp="{{circle_name}}"
+				  x-name-id="circle_id" x-name-disp="circle_name">						  
+		</x-select>
+		</div>
+
+		<div class="col-3">
+		<label class="form-label">Select a District</label>
+		<x-select id="district_select" class="form-select shadow-sm rounded-2"
+				  x-value-id="{{district_id}}" x-value-disp="{{district_name}}"
+				  x-name-id="district_id" x-name-disp="district_name">						  
+		</x-select>
+		</div>
+		
+		<div class="col-3">
+		  <label for="hub" class="form-label">Hub Name</label>
+		  <input type="text" class="form-control" id="hub" value="{{hub_name}}" placeholder="Hub Name" name="hub_name" required>
+		</div>
+		
+	  </div>
+    </form>
+
+  </div>
+  
+</div>
+{% endblock %}
+

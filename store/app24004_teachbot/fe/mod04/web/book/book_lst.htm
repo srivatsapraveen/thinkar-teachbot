@@ -1,0 +1,43 @@
+{% extends "fe/app/24004/main/base/admin_base.htm" %}
+
+{% block body %}
+<div id='x-main' class="container-full" style="margin-top:40px">
+  <div class="card-header" style="height:45px">
+	<h5 class="float-start ps-2" tkey="Book Catalog">Book Catalog</h5>
+
+	<!-- <div id="btnAdd" class="button btn btn-primary btn-sm float-end ms-2"><i class="bi bi-dpad"></i> Add</div> -->
+	<div class="float-end d-flex align-items-center gap-2">
+
+    <select id="subject" class="form-select form-select-sm" style="width:150px">
+      <option value="english" tkey="English">English</option>
+      <option value="math" tkey="Math">Math</option>
+      <option value="gs" tkey="General Studies">General Studies</option>
+    </select>
+
+    <select id="grade" class="form-select form-select-sm" style="width:150px">
+      <option value=""  tkey="All Grades">All Grades</option>
+      <option value="3" tkey="Grade 3">Grade 3</option>
+      <option value="4" tkey="Grade 4">Grade 4</option>
+      <option value="5" tkey="Grade 5">Grade 5</option>
+    </select>
+
+    <!-- <div class="input-group input-group-sm" style="width:200px"> -->
+      <!-- <input id="searchjobroles" type="text" class="form-control" aria-label="Search" placeholder="Search"> -->
+      <!-- <span class="input-group-text"><i class="bi bi-search"></i></span> -->
+    <!-- </div> -->
+
+  </div>	
+
+  </div>
+  
+  
+
+  <div id="x-courses" class="py-0 ps-4 px-1" style="width:99.4%">
+
+  </div>  
+
+</div>
+{% endblock %}
+
+
+
