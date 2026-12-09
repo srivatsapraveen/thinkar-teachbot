@@ -1,0 +1,22 @@
+# Basic packages for the entire suite of applications.
+uvicorn
+fastapi
+python-dotenv
+python-multipart
+pydantic
+pymongo[srv]
+
+
+# Packages required only by the rubix set of services
+authlib
+openai
+azure-storage-blob
+requests
+
+# Packages only required during dev and automated testing.
+pytest
+httpx
+playwright
+pytest-playwright
+faker
+itsdangerous

@@ -1,0 +1,31 @@
+#####################################################################
+# Author: Praveen Srivatsa
+# Organization: Thinkar Foundation
+# Created: 2025-07-10
+# Description: .gitignore settings for the project
+#####################################################################
+
+# Note the **/ ensures that the folder/files are ignored from ALL SUB-FOLDERS TOO.
+# This needs to be included in all sub-modules separately, as they are also independently managed.
+
+# Ignore .env files from root and all sub-folders
+**/penv/
+**/penv13/
+
+# Ignore .env files from root and all sub-folders
+**/.env
+
+# Ignore __pycache__ folders everywhere
+**/__pycache__/
+
+# Ignore debug folders everywhere
+**/debug/
+
+# Ignore debug folders everywhere
+**/.DS_Store
+
+# Ignore pytest cache folder (from root and all subfolders)
+**/.pytest_cache/
+
+# Optional: Ignore .github if not using GitHub-specific features
+**/.github/
